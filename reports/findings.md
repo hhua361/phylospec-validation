@@ -42,10 +42,13 @@ the acceptance of a dependent parameter depends on. The model and the operators 
 with the tuning fixed, the same XML gives the exact answer.
 
 **Fix.** PhyloSpec's BEAST X integration uses the `linear` schedule (1/count) in memory and in
-the exported XML (`<operators id="operators" optimizationSchedule="linear">`), on branch
-`haoyuan/beastx-linear-adaptation`. It removes most of the bias while keeping the tuning, which
+the exported XML (`<operators id="operators" optimizationSchedule="linear">`), merged in
+[CODEPhylo/phylospec#169](https://github.com/CODEPhylo/phylospec/pull/169) (`main` @ `f05ea96b`).
+It removes most of the bias while keeping the tuning, which
 random-walk operators need on real data. A residual of about −0.5% (z −2.5 over 7 runs) is not
-explained yet; it is below what `prior/hierarchical` can detect at 10M steps.
+explained yet; it is below what `prior/hierarchical` can detect at 10M steps. With the CLI
+built from `main` @ `f05ea96b`, all 118 checks of the six passing examples pass, and the
+`prior/hierarchical` pivots are within 1.5 standard errors on both engines.
 
 **Open.** Whether the residual is real (more runs of `linear` and of fixed small scale
 factors), and whether to report the `log` default to BEAST X: models built in BEAUti may use
