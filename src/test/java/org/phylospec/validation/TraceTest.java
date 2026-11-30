@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -33,6 +34,26 @@ class TraceTest {
         assertEquals(List.of("state", "posterior", "x"), List.copyOf(trace.columns().keySet()));
         assertArrayEquals(new double[]{0.2, 0.4}, trace.column("x").orElseThrow());
         assertTrue(trace.column("y").isEmpty());
+    }
+
+    /** A manifest names vector elements as BEAST 3 does (pi.1); BEAST X writes pi1. */
+    @Test
+    void findsBeastXVectorElementsByTheirBeast3Name() {
+        Trace beastX = new Trace(Map.of("pi1", new double[]{0.25}, "pi10", new double[]{0.5}));
+        Trace beast3 = new Trace(Map.of("pi.1", new double[]{0.3}, "pi1", new double[]{0.9}));
+
+        assertArrayEquals(new double[]{0.25}, beastX.column("pi.1").orElseThrow());
+        assertArrayEquals(new double[]{0.5}, beastX.column("pi.10").orElseThrow());
+        assertArrayEquals(new double[]{0.3}, beast3.column("pi.1").orElseThrow());
+        assertTrue(beastX.column("pi.2").isEmpty());
+    }
+
+    /** BEAST 3 logs a Boolean as true or false; it is read as 1 or 0, as BEAST X logs it. */
+    @Test
+    void readsBooleansAsOneAndZero() throws IOException {
+        Path log = write("boolean.log", "Sample\tb\n0\ttrue\n1000\tfalse\n");
+
+        assertArrayEquals(new double[]{1.0, 0.0}, Trace.read(log).column("b").orElseThrow());
     }
 
     @Test

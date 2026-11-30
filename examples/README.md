@@ -26,6 +26,9 @@ The script's `mcmc` block sets `chainLength`, `defaultLogEvery` and `outputPrefi
 named value such as `Age rootHeight = rootAge(tree=tree)`, so both engines use the same column
 name.
 
+Name the elements of a vector as BEAST 3 logs them, `baseFrequencies.1` to `baseFrequencies.4`.
+BEAST X logs them as `baseFrequencies1` to `baseFrequencies4`; the comparison finds those too.
+
 ## manifest.properties
 
 ```properties
