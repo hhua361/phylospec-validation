@@ -1,0 +1,19 @@
+// Transformed distributions with fixed arguments, sampled without data.
+// The variables are independent, so each one's samples must follow its own distribution.
+
+// A Gamma(2, 1) shifted by -1: support (-1, inf), not (0, inf).
+Real xOffset ~ Offset(base=Gamma(shape=2.0, rate=1.0), offset=-1.0)
+
+// Normal(0, 1) cut to [-1, 2], and Normal(1, 2) cut below at 0.
+Real xTruncatedTwoSided ~ Truncated(base=Normal(mean=0.0, sd=1.0), lower=-1.0, upper=2.0)
+Real xTruncatedLower ~ Truncated(base=Normal(mean=1.0, sd=2.0), lower=0.0)
+
+// Cauchy has no mean or variance; cut to [-2, 4] it has both.
+Real xTruncatedCauchy ~ Truncated(base=Cauchy(location=0.0, scale=1.0), lower=-2.0, upper=4.0)
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples per variable.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "transformed"
+}

@@ -1,0 +1,16 @@
+// Continuous distributions with fixed arguments, sampled without data.
+// The variables are independent, so each one's samples must follow its own distribution.
+Real xNormal ~ Normal(mean=1.0, sd=2.0)
+PositiveReal xLogNormal ~ LogNormal(logMean=0.5, logSd=0.3)
+PositiveReal xLogNormalMean ~ LogNormal(mean=2.0, logSd=0.4)
+PositiveReal xGamma ~ Gamma(shape=3.0, rate=2.0)
+Probability xBeta ~ Beta(alpha=2.0, beta=5.0)
+PositiveReal xExponential ~ Exponential(rate=2.0)
+Real xUniform ~ Uniform(lower=-1.0, upper=3.0)
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples per variable.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "continuous"
+}

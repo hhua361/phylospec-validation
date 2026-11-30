@@ -1,0 +1,37 @@
+// Distributions whose arguments are themselves sampled, without data. Each target x has a
+// sampled hyperparameter, so the marginal distribution of x is a mixture with a known mean and
+// variance: E[x] = E[E[x | h]] and Var[x] = E[Var(x | h)] + Var(E[x | h]).
+
+Real normalMean ~ Normal(mean=0.0, sd=1.0)
+Real xNormal ~ Normal(mean=normalMean, sd=2.0)
+
+Real logNormalLogMean ~ Normal(mean=0.5, sd=0.3)
+PositiveReal xLogNormal ~ LogNormal(logMean=logNormalLogMean, logSd=0.4)
+
+PositiveReal gammaShape ~ Gamma(shape=10.0, rate=5.0)
+PositiveReal xGamma ~ Gamma(shape=gammaShape, rate=2.0)
+
+PositiveReal exponentialRate ~ Gamma(shape=6.0, rate=10.0)
+PositiveReal xExponential ~ Exponential(rate=exponentialRate)
+
+Real uniformUpper ~ Uniform(lower=2.0, upper=4.0)
+Real xUniform ~ Uniform(lower=0.0, upper=uniformUpper)
+
+PositiveReal poissonRate ~ Gamma(shape=6.0, rate=2.0)
+NonNegativeInteger xPoisson ~ Poisson(rate=poissonRate)
+
+Probability bernoulliP ~ Beta(alpha=2.0, beta=3.0)
+Boolean xBernoulli ~ Bernoulli(p=bernoulliP)
+
+Probability binomialP ~ Beta(alpha=2.0, beta=3.0)
+NonNegativeInteger xBinomial ~ Binomial(numTrials=10, p=binomialP)
+
+Real offsetShift ~ Normal(mean=1.0, sd=0.5)
+Real xOffset ~ Offset(base=Normal(mean=0.0, sd=1.0), offset=offsetShift)
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples per variable.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "hierarchical"
+}

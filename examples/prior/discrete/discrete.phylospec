@@ -1,0 +1,15 @@
+// Discrete distributions with fixed arguments, sampled without data.
+// The variables are independent, so each one's samples must follow its own distribution.
+Integer xDiscreteUniform ~ DiscreteUniform(lower=2, upper=8)
+NonNegativeInteger xPoisson ~ Poisson(rate=3.5)
+Boolean xBernoulli ~ Bernoulli(p=0.3)
+PositiveInteger xCategorical ~ Categorical(probabilities=[0.2, 0.5, 0.3])
+NonNegativeInteger xBinomial ~ Binomial(numTrials=10, p=0.4)
+NonNegativeInteger xGeometric ~ Geometric(p=0.25)
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples per variable.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "discrete"
+}
