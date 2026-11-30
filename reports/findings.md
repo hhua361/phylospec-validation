@@ -53,3 +53,62 @@ built from `main` @ `f05ea96b`, all 118 checks of the six passing examples pass,
 **Open.** Whether the residual is real (more runs of `linear` and of fixed small scale
 factors), and whether to report the `log` default to BEAST X: models built in BEAUti may use
 the same schedule.
+
+## BEAST 3: one logger holds only values computed by the same function
+
+Found by `prior/derived` on 2026-11-30 (PhyloSpec `main` @ `f05ea96b`).
+
+**Symptom.** `phylospec check --engine beast3` rejects a `fileLogger` whose `parameters` list
+holds computed values of different functions, with "Your engine cannot deal with the value you
+provided for parameters (expected type List<BEASTObject>)". BEAST X accepts the same script.
+With `z, y, w` sampled, `v` a sampled vector and `expY = exp(x=y)`:
+
+| `parameters=` | BEAST 3 | BEAST X |
+| --- | --- | --- |
+| `[expZ]`, `[logY]`, `[sqrtW]` or `[sumV]` | accepted | accepted |
+| `[expZ, expY]` (both `exp`) | accepted | accepted |
+| `[expZ, logY]`, `[sqrtW, sumV]`, `[expZ, sumV]` | rejected | accepted |
+| `[z, y, w, expZ, logY, sqrtW, sumV]` (sampled and computed) | rejected | accepted |
+| One logger per value | accepted | accepted |
+
+Declaring all the values `Real` does not help: what matters is the Java class behind each value.
+
+**Cause.** A list literal is tiled by `ListVectorTile`, which first looks for one Java type
+shared by every element (`commonElementTypes`). `exp`, `log`, `sqrt` and `sum` give
+`ExpValue`, `LogValue`, `SqrtValue` and `RealVectorSum`, so there is none. Its fallback
+(`addScalarFamily`) groups the elements as `RealScalar`, an interface that is not a
+`BEASTObject`, while `FileLoggerTile` needs `List<? extends BEASTObject>`, so no tiling
+matches.
+
+**Workaround.** `prior/derived` declares one `fileLogger` per value and names all four logs in
+its manifest (`log = expZ.log, logY.log, sqrtW.log, sumV.log`); the framework reads their
+columns together.
+
+**Open.** Whether to fix it in PhyloSpec's BEAST 3 integration, for example by letting
+`FileLoggerTile` accept the scalar family, so that `parameters=[exp(z), log(y)]` works as in
+BEAST X.
+
+## BEAST 3: a logged computed value is named after its function, not its variable
+
+Found by `prior/derived` on 2026-11-30 (PhyloSpec `main` @ `f05ea96b`).
+
+**Symptom.** With `Real expZ = exp(x=z)` and `fileLogger(..., parameters=[expZ])`, BEAST 3
+writes the column as `exp`; BEAST X writes `expZ`. The same holds for `log`, `sqrt` and both
+`sum` overloads (`logY` → `log`, `sqrtW` → `sqrt`, `sumV` and `sumC` → `sum`). The values are
+right: read from those columns, all ten checks of `prior/derived` and
+`prior/derived-integer-sum` are within 1.8 standard errors. A second value computed by the same
+function in one script would be logged as `sum_2` (`BEASTState.getAvailableID`), which the
+user cannot tell from the script.
+
+**Cause.** The function's tile names the value it creates after the function
+(`ExpTile`: `addCalculationNode(..., getId("exp", ...))`). `AssignmentTile` returns that value
+as it is, so the variable name never becomes its ID, and BEAST 3's logger names columns by ID.
+Sampled variables are named after their variable, so traces of sampled values are not affected.
+
+**Workaround.** The manifest maps the column per engine:
+`column.beast3.expZ = exp`. Tree examples that log a named value such as
+`Age rootHeight = rootAge(tree=tree)` will need the same mapping.
+
+**Open.** Whether `AssignmentTile` in PhyloSpec's BEAST 3 integration should give a computed
+value the variable's name, as BEAST X does. To discuss together with the logger list finding
+above.

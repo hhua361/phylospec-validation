@@ -21,6 +21,7 @@ BEAST runtime v2.8.0 beta7
 | Exponential | prior/continuous, prior/hierarchical | PASS |
 | Gamma | prior/continuous, prior/hierarchical, prior/transformed | PASS |
 | Geometric | prior/discrete | PASS |
+| IID | prior/derived, prior/derived-integer-sum | PASS |
 | LogNormal(logMean) | prior/continuous, prior/hierarchical | PASS |
 | LogNormal(mean) | prior/continuous | PASS |
 | Normal | prior/continuous, prior/hierarchical, prior/transformed | PASS |
@@ -30,11 +31,16 @@ BEAST runtime v2.8.0 beta7
 | StrictClock | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
+| exp | prior/derived | PASS |
 | fromNewick | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | fromNexus | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | hky | fixed-tree/hky | PASS |
 | jc69 | fixed-tree/jc69 | PASS |
+| log | prior/derived | PASS |
 | repeat | fixed-tree/hky | PASS |
+| sqrt | prior/derived | PASS |
+| sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
+| sum(Vector<Real>) | prior/derived | PASS |
 
 ## Checks
 
@@ -80,6 +86,24 @@ BEAST runtime v2.8.0 beta7
 | prior/continuous | xUniform | mean | beastx | expected 1.0 | PASS | 1.00540 ± 0.012 (ESS 8643) |
 | prior/continuous | xUniform | variance | beast3 | expected 1.3333333333333333 | PASS | 1.34094 ± 0.013 (ESS 8824) |
 | prior/continuous | xUniform | variance | beastx | expected 1.3333333333333333 | PASS | 1.34172 ± 0.012 (ESS 9151) |
+| prior/derived-integer-sum | sumC | mean | beast3 | expected 6.0 | PASS | 6.01722 ± 0.026 (ESS 8966) |
+| prior/derived-integer-sum | sumC | variance | beast3 | expected 6.0 | PASS | 6.02870 ± 0.098 (ESS 8849) |
+| prior/derived | expZ | mean | beast3 | expected 1.7860384307500734 | PASS | 1.77521 ± 0.0083 (ESS 7972) |
+| prior/derived | expZ | mean | beastx | expected 1.7860384307500734 | PASS | 1.79556 ± 0.0082 (ESS 8609) |
+| prior/derived | expZ | variance | beast3 | expected 0.5534881011446781 | PASS | 0.543919 ± 0.014 (ESS 8375) |
+| prior/derived | expZ | variance | beastx | expected 0.5534881011446781 | PASS | 0.572123 ± 0.015 (ESS 8865) |
+| prior/derived | logY | mean | beast3 | expected 1.0 | PASS | 1.00179 ± 0.0052 (ESS 9477) |
+| prior/derived | logY | mean | beastx | expected 1.0 | PASS | 0.996624 ± 0.0053 (ESS 9050) |
+| prior/derived | logY | variance | beast3 | expected 0.25 | PASS | 0.253007 ± 0.0038 (ESS 9294) |
+| prior/derived | logY | variance | beastx | expected 0.25 | PASS | 0.254638 ± 0.0038 (ESS 8798) |
+| prior/derived | sqrtW | mean | beast3 | expected 0.6266570686577501 | PASS | 0.632793 ± 0.0035 (ESS 8844) |
+| prior/derived | sqrtW | mean | beastx | expected 0.6266570686577501 | PASS | 0.626893 ± 0.0035 (ESS 8990) |
+| prior/derived | sqrtW | variance | beast3 | expected 0.10730091830127592 | PASS | 0.108398 ± 0.0017 (ESS 9085) |
+| prior/derived | sqrtW | variance | beastx | expected 0.10730091830127592 | PASS | 0.109151 ± 0.0017 (ESS 8769) |
+| prior/derived | sumV | mean | beast3 | expected 3.0 | PASS | 3.03977 ± 0.036 (ESS 9263) |
+| prior/derived | sumV | mean | beastx | expected 3.0 | PASS | 3.06866 ± 0.037 (ESS 9122) |
+| prior/derived | sumV | variance | beast3 | expected 12.0 | PASS | 11.7375 ± 0.18 (ESS 8158) |
+| prior/derived | sumV | variance | beastx | expected 12.0 | PASS | 12.3790 ± 0.18 (ESS 9134) |
 | prior/discrete | xBernoulli | mean | beast3 | expected 0.3 | PASS | 0.295301 ± 0.0048 (ESS 9059) |
 | prior/discrete | xBernoulli | mean | beastx | expected 0.3 | PASS | 0.297745 ± 0.0048 (ESS 8907) |
 | prior/discrete | xBernoulli | variance | beast3 | expected 0.21 | PASS | 0.208098 ± 0.0020 (ESS 9059) |
