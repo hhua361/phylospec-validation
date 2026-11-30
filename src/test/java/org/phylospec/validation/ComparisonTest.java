@@ -98,7 +98,7 @@ class ComparisonTest {
     }
 
     private static Example example(Check check) {
-        Manifest manifest = new Manifest(List.of("Normal"), ENGINES, 0.1, null, List.of(check));
+        Manifest manifest = new Manifest(List.of("Normal"), ENGINES, 0.1, List.of(), Map.of(), List.of(check));
         return new Example("prior/normal", Path.of("examples/prior/normal"), Path.of("normal.phylospec"), manifest);
     }
 

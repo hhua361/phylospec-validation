@@ -10,7 +10,6 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
@@ -95,9 +94,10 @@ public final class Main {
         for (Example example : examples) {
             Map<String, Trace> tracesByEngine = new HashMap<>();
             for (String engine : example.manifest().engines()) {
-                Optional<Path> log = findLog(runDirectory(example, engine), example.manifest());
-                if (log.isPresent()) {
-                    tracesByEngine.put(engine, Trace.read(log.get()));
+                List<Path> logs = findLogs(runDirectory(example, engine), example.manifest());
+                if (!logs.isEmpty()) {
+                    Map<String, String> names = example.manifest().columnNames().getOrDefault(engine, Map.of());
+                    tracesByEngine.put(engine, Trace.read(logs).withNames(names));
                 }
             }
             results.addAll(Comparison.compare(example, tracesByEngine));
@@ -118,24 +118,27 @@ public final class Main {
         return RESULTS.resolve(example.name()).resolve(engine);
     }
 
-    /** The trace a run wrote to {@code output/}, or empty when the example has not run with this engine. */
-    static Optional<Path> findLog(Path runDirectory, Manifest manifest) throws IOException {
+    /**
+     * The trace files a run wrote to {@code output/}: those the manifest names, or the only
+     * {@code .log} file. Empty when the example has not run with this engine or a named log is missing.
+     */
+    static List<Path> findLogs(Path runDirectory, Manifest manifest) throws IOException {
         Path output = runDirectory.resolve("output");
         if (!Files.isDirectory(output)) {
-            return Optional.empty();
+            return List.of();
         }
-        if (manifest.logFile() != null) {
-            Path log = output.resolve(manifest.logFile());
-            return Files.exists(log) ? Optional.of(log) : Optional.empty();
+        if (!manifest.logFiles().isEmpty()) {
+            List<Path> logs = manifest.logFiles().stream().map(output::resolve).toList();
+            return logs.stream().allMatch(Files::exists) ? logs : List.of();
         }
 
         try (Stream<Path> files = Files.list(output)) {
             List<Path> logs = files.filter(path -> path.toString().endsWith(".log")).toList();
             if (logs.size() > 1) {
                 throw new IllegalStateException(output + " has several .log files " + logs
-                        + "; name the trace with 'log = <file>' in the manifest.");
+                        + "; name the traces with 'log = <file>, ...' in the manifest.");
             }
-            return logs.stream().findFirst();
+            return logs;
         }
     }
 

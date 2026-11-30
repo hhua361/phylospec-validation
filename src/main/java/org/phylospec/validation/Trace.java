@@ -65,6 +65,18 @@ public record Trace(Map<String, double[]> columns) {
         return new Trace(columns);
     }
 
+    /**
+     * The columns of several logs of one run, for values that one logger cannot hold together.
+     * A column in more than one log, such as the step column, is taken from the first.
+     */
+    public static Trace read(List<Path> files) throws IOException {
+        Map<String, double[]> columns = new LinkedHashMap<>();
+        for (Path file : files) {
+            read(file).columns().forEach(columns::putIfAbsent);
+        }
+        return new Trace(columns);
+    }
+
     /** A number, or a Boolean as BEAST 3 logs it (true or false), read as 1 or 0 like BEAST X. */
     private static double parseValue(String field) {
         return switch (field) {
@@ -72,6 +84,22 @@ public record Trace(Map<String, double[]> columns) {
             case "false" -> 0.0;
             default -> Double.parseDouble(field);
         };
+    }
+
+    /**
+     * This trace with each engine column also found under the manifest's name for it, for an
+     * engine that names a column differently, such as BEAST 3 naming a computed value after its
+     * function ({@code exp}) instead of its variable ({@code expZ}).
+     */
+    Trace withNames(Map<String, String> names) {
+        Map<String, double[]> named = new LinkedHashMap<>(columns);
+        names.forEach((name, engineColumn) -> {
+            double[] values = columns.get(engineColumn);
+            if (values != null) {
+                named.put(name, values);
+            }
+        });
+        return new Trace(named);
     }
 
     /**

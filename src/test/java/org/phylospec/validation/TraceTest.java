@@ -8,7 +8,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -68,11 +67,51 @@ class TraceTest {
         Path output = Files.createDirectories(directory.resolve("run/output"));
         Files.writeString(output.resolve("normal.log"), "state\tx\n");
         Files.writeString(output.resolve("normal.trees"), "");
-        Manifest manifest = new Manifest(List.of("Normal"), List.of("beast3"), 0.1, null,
-                List.of(new Check("x", Check.Statistic.MEAN, 1.0)));
+        Manifest manifest = manifest(List.of());
 
-        assertEquals(Optional.of(output.resolve("normal.log")), Main.findLog(directory.resolve("run"), manifest));
-        assertEquals(Optional.empty(), Main.findLog(directory.resolve("not-run"), manifest));
+        assertEquals(List.of(output.resolve("normal.log")), Main.findLogs(directory.resolve("run"), manifest));
+        assertEquals(List.of(), Main.findLogs(directory.resolve("not-run"), manifest));
+    }
+
+    @Test
+    void findsTheNamedLogsOnlyWhenAllExist() throws IOException {
+        Path output = Files.createDirectories(directory.resolve("run/output"));
+        Files.writeString(output.resolve("a.log"), "state\tx\n");
+        Files.writeString(output.resolve("b.log"), "state\ty\n");
+
+        assertEquals(List.of(output.resolve("a.log"), output.resolve("b.log")),
+                Main.findLogs(directory.resolve("run"), manifest(List.of("a.log", "b.log"))));
+        assertEquals(List.of(), Main.findLogs(directory.resolve("run"), manifest(List.of("a.log", "c.log"))));
+    }
+
+    /** Values that BEAST 3 cannot log with one logger are logged to several files and read together. */
+    @Test
+    void readsTheColumnsOfSeveralLogs() throws IOException {
+        Path first = write("expZ.log", "Sample\texpZ\n0\t1.5\n1000\t2.5\n");
+        Path second = write("logY.log", "Sample\tlogY\n0\t0.5\n1000\t1.5\n");
+
+        Trace trace = Trace.read(List.of(first, second));
+
+        assertEquals(List.of("Sample", "expZ", "logY"), List.copyOf(trace.columns().keySet()));
+        assertArrayEquals(new double[]{1.5, 2.5}, trace.column("expZ").orElseThrow());
+        assertArrayEquals(new double[]{0.5, 1.5}, trace.column("logY").orElseThrow());
+    }
+
+    /** BEAST 3 names a logged computed value after its function (exp), not its variable (expZ). */
+    @Test
+    void findsAColumnUnderTheManifestsName() {
+        Trace beast3 = new Trace(Map.of("exp", new double[]{1.5}));
+
+        Trace named = beast3.withNames(Map.of("expZ", "exp", "logY", "log"));
+
+        assertArrayEquals(new double[]{1.5}, named.column("expZ").orElseThrow());
+        assertArrayEquals(new double[]{1.5}, named.column("exp").orElseThrow());
+        assertTrue(named.column("logY").isEmpty());
+    }
+
+    private static Manifest manifest(List<String> logFiles) {
+        return new Manifest(List.of("Normal"), List.of("beast3"), 0.1, logFiles, Map.of(),
+                List.of(new Check("x", Check.Statistic.MEAN, 1.0)));
     }
 
     private Path write(String name, String content) throws IOException {
