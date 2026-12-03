@@ -1,6 +1,6 @@
 # Validation report
 
-Generated on 2026-12-03 with:
+Generated on 2026-12-04 with:
 
 ```text
 PhyloSpec BEAST 3 integration 0.0.1-SNAPSHOT
@@ -31,20 +31,20 @@ BEAST runtime v2.8.0 beta7
 | StrictClock | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
-| Yule | prior/yule | PASS |
+| Yule | prior/yule, prior/yule-root-age | PASS |
 | exp | prior/derived | PASS |
 | fromNewick | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | fromNexus | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | hky | fixed-tree/hky | PASS |
 | jc69 | fixed-tree/jc69 | PASS |
 | log | prior/derived | PASS |
-| mrca | prior/yule | PASS |
+| mrca | prior/yule, prior/yule-root-age | PASS |
 | repeat | fixed-tree/hky | PASS |
 | rootAge | prior/yule | PASS |
 | sqrt | prior/derived | PASS |
 | sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
 | sum(Vector<Real>) | prior/derived | PASS |
-| taxon | prior/yule | PASS |
+| taxon | prior/yule, prior/yule-root-age | PASS |
 
 ## Checks
 
@@ -248,6 +248,14 @@ BEAST runtime v2.8.0 beta7
 | prior/vector | xPoisson.3 | mean | beastx | expected 2.5 | PASS | 2.47717 ± 0.017 (ESS 8971) |
 | prior/vector | xPoisson.3 | variance | beast3 | expected 2.5 | PASS | 2.47153 ± 0.041 (ESS 9186) |
 | prior/vector | xPoisson.3 | variance | beastx | expected 2.5 | PASS | 2.48056 ± 0.044 (ESS 8134) |
+| prior/yule-root-age | abHeight | mean | beast3 | expected 0.9891271398138853 | PASS | 0.988712 ± 0.0057 (ESS 8677) |
+| prior/yule-root-age | abHeight | mean | beastx | expected 0.9891271398138853 | PASS | 0.994259 ± 0.0057 (ESS 8570) |
+| prior/yule-root-age | abHeight | variance | beast3 | expected 0.2815080198004577 | PASS | 0.280198 ± 0.0024 (ESS 8006) |
+| prior/yule-root-age | abHeight | variance | beastx | expected 0.2815080198004577 | PASS | 0.282923 ± 0.0023 (ESS 9070) |
+| prior/yule-root-age | abcdHeight | mean | beast3 | expected 1.3505726611769817 | PASS | 1.35110 ± 0.0033 (ESS 9032) |
+| prior/yule-root-age | abcdHeight | mean | beastx | expected 1.3505726611769817 | PASS | 1.34582 ± 0.0037 (ESS 7658) |
+| prior/yule-root-age | abcdHeight | variance | beast3 | expected 0.1009363150658209 | PASS | 0.100351 ± 0.0023 (ESS 9024) |
+| prior/yule-root-age | abcdHeight | variance | beastx | expected 0.1009363150658209 | PASS | 0.104996 ± 0.0026 (ESS 7841) |
 | prior/yule | abHeight | mean | beast3 | expected 0.6043367346938775 | PASS | 0.603404 ± 0.0042 (ESS 8376) |
 | prior/yule | abHeight | mean | beastx | expected 0.6043367346938775 | PASS | 0.606061 ± 0.0043 (ESS 8013) |
 | prior/yule | abHeight | variance | beast3 | expected 0.14851526707621843 | PASS | 0.150101 ± 0.0029 (ESS 9162) |
