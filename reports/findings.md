@@ -175,12 +175,13 @@ separate faults stop that check, the first for every script without data:
    its age, trees and driver are not BEAST inputs), which `BeastServiceRegistrationTest` already
    records as a known gap.
 
-**Fix.** On branch `haoyuan/beast3-xml-export` of PhyloSpec (not yet merged), for 1–3 and the
-first half of 4: export registers the classpath services before parsing
+**Fix.** For 1–3 and the first half of 4, merged in
+[CODEPhylo/phylospec#171](https://github.com/CODEPhylo/phylospec/pull/171) (`main` @ `f4784022`):
+export registers the classpath services before parsing
 (`BEASTClassLoader.loadService(BEASTInterface.class)`); `MrcaAgeValue` takes its clade as a
 `TaxonSet` of the tree's own taxa; taxa of the same name share one `Taxon` object
-(`BEASTState.taxon`); the tree is compared with `rootAge` in `initAndValidate`. With a CLI built
-from that branch, 15 of the 16 examples export and reload, including both multi-tree examples
+(`BEASTState.taxon`); the tree is compared with `rootAge` in `initAndValidate`. With the CLI built
+from that commit, 15 of the 16 examples export and reload, including both multi-tree examples
 and taxon names with spaces; only `prior/yule-root-age` still fails, on `RootAgeOperator`.
 
 **Still open.** Making `RootAgeOperator` loadable from XML, so that root-conditioned trees
