@@ -1,0 +1,29 @@
+// Two coalescent trees on 8 contemporaneous taxa, each given its population size as a
+// population function, sampled without data. Their root ages and the age of one clade are
+// logged and compared with their exact distributions.
+Taxa taxa = [taxon(name="a"), taxon(name="b"), taxon(name="c"), taxon(name="d"), taxon(name="e"), taxon(name="f"), taxon(name="g"), taxon(name="h")]
+
+// The same process as prior/coalescent, through the population-function form.
+Tree constantTree ~ Coalescent(populationSize=constantPopulationFunction(populationSize=1.5), taxa=taxa)
+
+// Population size 2 today, shrinking back in time as 2 exp(-t).
+Tree exponentialTree ~ Coalescent(populationSize=exponentialPopulationFunction(populationSize=2.0, growthRate=1.0), taxa=taxa)
+
+NonNegativeReal constantRoot = rootAge(tree=constantTree)
+NonNegativeReal constantAb = mrca(clade=["a", "b"], tree=constantTree)
+NonNegativeReal exponentialRoot = rootAge(tree=exponentialTree)
+NonNegativeReal exponentialAb = mrca(clade=["a", "b"], tree=exponentialTree)
+
+// One logger per value: BEAST 3 logs values of different functions only separately, and names
+// both root ages rootAge and both clade ages mrca, so one value per file keeps them apart.
+// The trees are logged by the default tree logger, one file per tree.
+// 10,000,000 steps logged every 1,000 give 10,001 samples per value.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "coalescent-function"
+    Logger constantRootLogger = fileLogger(logEvery=1000, file="constant-root.log", parameters=[constantRoot])
+    Logger constantAbLogger = fileLogger(logEvery=1000, file="constant-ab.log", parameters=[constantAb])
+    Logger exponentialRootLogger = fileLogger(logEvery=1000, file="exponential-root.log", parameters=[exponentialRoot])
+    Logger exponentialAbLogger = fileLogger(logEvery=1000, file="exponential-ab.log", parameters=[exponentialAb])
+}

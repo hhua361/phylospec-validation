@@ -17,7 +17,7 @@ BEAST runtime v2.8.0 beta7
 | BirthDeath | prior/birth-death | PASS |
 | Categorical | prior/discrete | PASS |
 | Cauchy | prior/transformed | PASS |
-| Coalescent | prior/coalescent | PASS |
+| Coalescent | prior/coalescent, prior/coalescent-function | PASS |
 | Dirichlet | fixed-tree/hky, prior/vector | PASS |
 | DiscreteUniform | prior/discrete | PASS |
 | Exponential | prior/continuous, prior/hierarchical | PASS |
@@ -34,19 +34,21 @@ BEAST runtime v2.8.0 beta7
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
 | Yule | prior/yule, prior/yule-root-age | PASS |
+| constantPopulationFunction | prior/coalescent-function | PASS |
 | exp | prior/derived | PASS |
+| exponentialPopulationFunction | prior/coalescent-function | PASS |
 | fromNewick | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | fromNexus | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | hky | fixed-tree/hky | PASS |
 | jc69 | fixed-tree/jc69 | PASS |
 | log | prior/derived | PASS |
-| mrca | prior/birth-death, prior/coalescent, prior/yule, prior/yule-root-age | PASS |
+| mrca | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/yule, prior/yule-root-age | PASS |
 | repeat | fixed-tree/hky | PASS |
-| rootAge | prior/birth-death, prior/coalescent, prior/yule | PASS |
+| rootAge | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/yule | PASS |
 | sqrt | prior/derived | PASS |
 | sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
 | sum(Vector<Real>) | prior/derived | PASS |
-| taxon | prior/birth-death, prior/coalescent, prior/yule, prior/yule-root-age | PASS |
+| taxon | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/yule, prior/yule-root-age | PASS |
 
 ## Checks
 
@@ -80,6 +82,22 @@ BEAST runtime v2.8.0 beta7
 | prior/birth-death | ratesRoot | mean | beastx | expected 1.363473027132711 | PASS | 1.36797 ± 0.0055 (ESS 8797) |
 | prior/birth-death | ratesRoot | variance | beast3 | expected 0.2633394514808389 | PASS | 0.255836 ± 0.0053 (ESS 8303) |
 | prior/birth-death | ratesRoot | variance | beastx | expected 0.2633394514808389 | PASS | 0.269640 ± 0.0053 (ESS 8995) |
+| prior/coalescent-function | constantAb | mean | beast3 | expected 1.5 | PASS | 1.50583 ± 0.017 (ESS 7668) |
+| prior/coalescent-function | constantAb | mean | beastx | expected 1.5 | PASS | 1.48664 ± 0.015 (ESS 9013) |
+| prior/coalescent-function | constantAb | variance | beast3 | expected 2.25 | PASS | 2.17619 ± 0.058 (ESS 8881) |
+| prior/coalescent-function | constantAb | variance | beastx | expected 2.25 | PASS | 2.16161 ± 0.066 (ESS 9044) |
+| prior/coalescent-function | constantRoot | mean | beast3 | expected 2.625 | PASS | 2.63488 ± 0.018 (ESS 8039) |
+| prior/coalescent-function | constantRoot | mean | beastx | expected 2.625 | PASS | 2.61784 ± 0.017 (ESS 9231) |
+| prior/coalescent-function | constantRoot | variance | beast3 | expected 2.6029719387755104 | PASS | 2.50793 ± 0.073 (ESS 7518) |
+| prior/coalescent-function | constantRoot | variance | beastx | expected 2.6029719387755104 | PASS | 2.61514 ± 0.074 (ESS 8997) |
+| prior/coalescent-function | exponentialAb | mean | beast3 | expected 0.9229106324837245 | PASS | 0.919340 ± 0.0062 (ESS 8551) |
+| prior/coalescent-function | exponentialAb | mean | beastx | expected 0.9229106324837245 | PASS | 0.919707 ± 0.0060 (ESS 8995) |
+| prior/coalescent-function | exponentialAb | variance | beast3 | expected 0.3296278278773406 | PASS | 0.326445 ± 0.0041 (ESS 9252) |
+| prior/coalescent-function | exponentialAb | variance | beastx | expected 0.3296278278773406 | PASS | 0.325681 ± 0.0042 (ESS 9200) |
+| prior/coalescent-function | exponentialRoot | mean | beast3 | expected 1.4070970962192566 | PASS | 1.40361 ± 0.0046 (ESS 8994) |
+| prior/coalescent-function | exponentialRoot | mean | beastx | expected 1.4070970962192566 | PASS | 1.40303 ± 0.0046 (ESS 8917) |
+| prior/coalescent-function | exponentialRoot | variance | beast3 | expected 0.186323040412949 | PASS | 0.187178 ± 0.0027 (ESS 8884) |
+| prior/coalescent-function | exponentialRoot | variance | beastx | expected 0.186323040412949 | PASS | 0.186224 ± 0.0026 (ESS 9120) |
 | prior/coalescent | abHeight | mean | beast3 | expected 1.5 | PASS | 1.50662 ± 0.016 (ESS 8762) |
 | prior/coalescent | abHeight | mean | beastx | expected 1.5 | PASS | 1.49581 ± 0.016 (ESS 9080) |
 | prior/coalescent | abHeight | variance | beast3 | expected 2.25 | PASS | 2.31355 ± 0.071 (ESS 8506) |
