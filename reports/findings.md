@@ -112,3 +112,31 @@ Sampled variables are named after their variable, so traces of sampled values ar
 **Open.** Whether `AssignmentTile` in PhyloSpec's BEAST 3 integration should give a computed
 value the variable's name, as BEAST X does. To discuss together with the logger list finding
 above.
+
+## BEAST X: a script with two sampled trees writes a tree logger BEAST X rejects
+
+Found while writing `prior/birth-death` on 2026-12-04 (PhyloSpec `main` @ `f05ea96b`).
+
+**Symptom.** A script with two sampled trees and no tree logger of its own, such as
+`Tree t1 ~ BirthDeath(...)` and `Tree t2 ~ BirthDeath(...)` on the same taxa, passes
+`phylospec check --engine beastx`, but `phylospec run --engine beastx` stops with "The
+'<logTree>' element, with id, 'treeLogger1', is incorrectly constructed. ... Exactly one
+ELEMENT of type Tree REQUIRED". BEAST 3 runs the same script.
+
+**Cause.** With no tree logger in the script, `BeastXState` adds one default tree logger spec
+for all trees, and `LoggerXmlBuilder.treeLogger` writes every tree of a spec into one
+`<logTree>`, which in BEAST X takes exactly one tree. The in-memory `LoggerBuilder` makes one
+logger per tree instead, but gives them all the same file name.
+
+**Fix.** Each tree now gets its own tree logger spec, written to the file name with the
+tree's name before its extension (`birth-death.trees` becomes `birth-death.ratesTree.trees`),
+in the exported XML and in memory alike:
+[CODEPhylo/phylospec#170](https://github.com/CODEPhylo/phylospec/pull/170) (`main` @ `76b7a294`).
+`prior/birth-death` logs two sampled trees with the default tree logger, so it fails without
+the fix.
+
+**Still open.** `treeLogger` is not in the core library and the engines spell its argument
+differently: BEAST 3 takes `treeLogger(logEvery, file, tree=t1)` and BEAST X
+`treeLogger(logEvery, file, trees=[t1])`, so no script can declare a tree logger for both
+engines. The default tree files are also named differently: `birth-death-ratesTree.trees` in
+BEAST 3, `birth-death.ratesTree.trees` in BEAST X.

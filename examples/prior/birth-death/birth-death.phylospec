@@ -1,0 +1,29 @@
+// Two birth-death trees on 8 taxa, one for each form of BirthDeath, conditioned on the number of
+// taxa and sampled without data. Their root ages and the age of one clade are logged and
+// compared with their exact distributions.
+Taxa taxa = [taxon(name="a"), taxon(name="b"), taxon(name="c"), taxon(name="d"), taxon(name="e"), taxon(name="f"), taxon(name="g"), taxon(name="h")]
+
+// Birth and death rates, half of the extant taxa sampled.
+Tree ratesTree ~ BirthDeath(birthRate=2.0, deathRate=0.5, samplingProbability=0.5, taxa=taxa)
+
+// Diversification rate and turnover, every extant taxon sampled: birth rate 2, death rate 1.
+Tree diversificationTree ~ BirthDeath(diversificationRate=1.0, turnover=0.5, taxa=taxa)
+
+NonNegativeReal ratesRoot = rootAge(tree=ratesTree)
+NonNegativeReal ratesAb = mrca(clade=["a", "b"], tree=ratesTree)
+NonNegativeReal diversificationRoot = rootAge(tree=diversificationTree)
+NonNegativeReal diversificationAb = mrca(clade=["a", "b"], tree=diversificationTree)
+
+// One logger per value: BEAST 3 logs values of different functions only separately, and names
+// both root ages rootAge and both clade ages mrca, so one value per file keeps them apart.
+// The trees are logged by the default tree logger, one file per tree.
+// 10,000,000 steps logged every 1,000 give 10,001 samples per value.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "birth-death"
+    Logger ratesRootLogger = fileLogger(logEvery=1000, file="rates-root.log", parameters=[ratesRoot])
+    Logger ratesAbLogger = fileLogger(logEvery=1000, file="rates-ab.log", parameters=[ratesAb])
+    Logger diversificationRootLogger = fileLogger(logEvery=1000, file="diversification-root.log", parameters=[diversificationRoot])
+    Logger diversificationAbLogger = fileLogger(logEvery=1000, file="diversification-ab.log", parameters=[diversificationAb])
+}
