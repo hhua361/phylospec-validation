@@ -30,7 +30,7 @@ BEAST runtime v2.8.0 beta7
 | Offset | prior/hierarchical, prior/transformed | PASS |
 | PhyloCTMC | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | Poisson | prior/discrete, prior/hierarchical, prior/vector | PASS |
-| SkylineCoalescent | prior/skyline | PASS |
+| SkylineCoalescent | prior/skyline, prior/skyline-classic | PASS |
 | StrictClock | fixed-tree/hky, fixed-tree/jc69 | PASS |
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
@@ -43,13 +43,13 @@ BEAST runtime v2.8.0 beta7
 | hky | fixed-tree/hky | PASS |
 | jc69 | fixed-tree/jc69 | PASS |
 | log | prior/derived | PASS |
-| mrca | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/yule, prior/yule-root-age | PASS |
+| mrca | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
 | repeat | fixed-tree/hky | PASS |
-| rootAge | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/yule | PASS |
+| rootAge | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule | PASS |
 | sqrt | prior/derived | PASS |
 | sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
 | sum(Vector<Real>) | prior/derived | PASS |
-| taxon | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/yule, prior/yule-root-age | PASS |
+| taxon | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
 
 ## Checks
 
@@ -213,6 +213,14 @@ BEAST runtime v2.8.0 beta7
 | prior/hierarchical | xUniform | mean | beastx | expected 1.5 | PASS | 1.49553 ± 0.0099 (ESS 8798) |
 | prior/hierarchical | xUniform | variance | beast3 | expected 0.8611111111111112 | PASS | 0.865926 ± 0.0099 (ESS 9229) |
 | prior/hierarchical | xUniform | variance | beastx | expected 0.8611111111111112 | PASS | 0.866585 ± 0.010 (ESS 8443) |
+| prior/skyline-classic | abHeight | mean | beast3 | expected 1.3214285714285714 | PASS | 1.33961 ± 0.011 (ESS 8561) |
+| prior/skyline-classic | abHeight | mean | beastx | expected 1.3214285714285714 | PASS | 1.34612 ± 0.011 (ESS 7961) |
+| prior/skyline-classic | abHeight | variance | beast3 | expected 1.014540816326531 | PASS | 1.03233 ± 0.020 (ESS 9217) |
+| prior/skyline-classic | abHeight | variance | beastx | expected 1.014540816326531 | PASS | 1.02513 ± 0.020 (ESS 8500) |
+| prior/skyline-classic | rootHeight | mean | beast3 | expected 1.8833333333333333 | PASS | 1.89190 ± 0.010 (ESS 8788) |
+| prior/skyline-classic | rootHeight | mean | beastx | expected 1.8833333333333333 | PASS | 1.89069 ± 0.010 (ESS 8603) |
+| prior/skyline-classic | rootHeight | variance | beast3 | expected 0.8902097505668934 | PASS | 0.903649 ± 0.019 (ESS 8936) |
+| prior/skyline-classic | rootHeight | variance | beastx | expected 0.8902097505668934 | PASS | 0.881961 ± 0.019 (ESS 8873) |
 | prior/skyline | abHeight | mean | beast3 | expected 1.1663090445443451 | PASS | 1.15758 ± 0.0098 (ESS 8403) |
 | prior/skyline | abHeight | mean | beastx | expected 1.1663090445443451 | PASS | 1.15472 ± 0.0096 (ESS 8935) |
 | prior/skyline | abHeight | variance | beast3 | expected 0.815839768008338 | PASS | 0.798921 ± 0.012 (ESS 7918) |

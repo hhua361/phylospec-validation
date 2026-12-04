@@ -140,3 +140,20 @@ differently: BEAST 3 takes `treeLogger(logEvery, file, tree=t1)` and BEAST X
 `treeLogger(logEvery, file, trees=[t1])`, so no script can declare a tree logger for both
 engines. The default tree files are also named differently: `birth-death-ratesTree.trees` in
 BEAST 3, `birth-death.ratesTree.trees` in BEAST X.
+
+## BEAST 3: `phylospec export` cannot load the XML it writes
+
+Found while writing `prior/skyline-classic` on 2026-12-04 (PhyloSpec `main` @ `76b7a294`).
+
+**Symptom.** `phylospec export --engine beast3 <script> --xml <file>` stops with "BEAST could not
+load the exported analysis: ... This BEASTInterface (RealScalarParam) has no input with name
+domain" and writes no XML. It fails this way for every script tried (`prior/continuous`,
+`prior/yule`, `prior/coalescent`, `prior/skyline`, `prior/skyline-classic`). `phylospec run` and
+`phylospec check` on the same scripts work, and so does `export --engine beastx`. The
+validation runs use `run`, so they are not affected.
+
+**Possible cause, not confirmed.** Before the error, BEAST's XML parser warns "Expected object
+to be instance of BEASTObject but was java.lang.Class ..." for every class, including
+`beast.base.inference.State`, and reports `beast.base.core.BEASTObject` as not assignable to
+itself. That suggests the load check after export resolves classes through a different class
+loader from the one that built the XML, rather than a fault in the written XML itself.

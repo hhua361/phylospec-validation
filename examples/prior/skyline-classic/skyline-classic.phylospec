@@ -1,0 +1,19 @@
+// A classic skyline coalescent tree on 8 contemporaneous taxa, sampled without data: counted from
+// the tips, the first 3 coalescent intervals have population size 1, the next 2 have size 4 and
+// the last 2 have size 0.5. The root age and the age of one clade are logged and compared with
+// their exact distributions.
+Taxa taxa = [taxon(name="a"), taxon(name="b"), taxon(name="c"), taxon(name="d"), taxon(name="e"), taxon(name="f"), taxon(name="g"), taxon(name="h")]
+Tree tree ~ SkylineCoalescent(populationSizes=[1.0, 4.0, 0.5], groupSizes=[3, 2, 2], taxa=taxa)
+
+NonNegativeReal rootHeight = rootAge(tree=tree)
+NonNegativeReal abHeight = mrca(clade=["a", "b"], tree=tree)
+
+// One logger per value, as BEAST 3 logs values of different functions only separately.
+// 10,000,000 steps logged every 1,000 give 10,001 samples per value.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "skyline-classic"
+    Logger rootLogger = fileLogger(logEvery=1000, file="root.log", parameters=[rootHeight])
+    Logger abLogger = fileLogger(logEvery=1000, file="ab.log", parameters=[abHeight])
+}
