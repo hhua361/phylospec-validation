@@ -150,10 +150,38 @@ load the exported analysis: ... This BEASTInterface (RealScalarParam) has no inp
 domain" and writes no XML. It fails this way for every script tried (`prior/continuous`,
 `prior/yule`, `prior/coalescent`, `prior/skyline`, `prior/skyline-classic`). `phylospec run` and
 `phylospec check` on the same scripts work, and so does `export --engine beastx`. The
-validation runs use `run`, so they are not affected.
+validation runs use `run`, so they are not affected. The bundled `hky-yule` example does export.
 
-**Possible cause, not confirmed.** Before the error, BEAST's XML parser warns "Expected object
-to be instance of BEASTObject but was java.lang.Class ..." for every class, including
-`beast.base.inference.State`, and reports `beast.base.core.BEASTObject` as not assignable to
-itself. That suggests the load check after export resolves classes through a different class
-loader from the one that built the XML, rather than a fault in the written XML itself.
+**Cause.** Export writes the XML and loads it again with BEAST's `XMLParser` as a check. Four
+separate faults stop that check, the first for every script without data:
+
+1. *A second copy of BEAST.* The parser looks up BEAST classes with
+   `PackageManager.listServices`. If no service is registered yet, that loads every installed
+   BEAST package first, and BEAST takes the directory above the JAR holding `PackageManager` for
+   a BEAST installation. In the packaged CLI that is the PhyloSpec installation, so it loads all
+   of its `lib/` JARs again in a new module layer ("Loading package
+   .../phylospec-beast3-0.0.1-SNAPSHOT"), and the parser then mixes classes from both copies.
+   `hky-yule` escapes this because reading its alignment registers the services earlier; Maven
+   tests escape it because their JARs are not in a `lib/` directory.
+2. *`mrca` clades.* `MrcaAgeValue` held its clade as a `List<String>`, which BEAST writes as
+   element text (`<log spec="tiling.MrcaAgeValue" ...>a b</log>`) and reads back as an input
+   named `value`, which does not exist.
+3. *Two trees on the same taxa.* Each tree had its own `Taxon` objects. BEAST writes the second
+   tree's taxa with new IDs (`a1`, `b1`, ...) but refers to them by their old names, so the
+   reloaded second tree has renamed tips; with `mrca` the reload fails.
+4. *Root-conditioned trees.* `LiveYuleModel` and `LiveBirthDeathGernhard08Model` with `rootAge`
+   compared the tree with the age in `validateInputs`, which the parser calls before any tree is
+   built; and `tiling.RootAgeOperator` cannot be created from XML at all (no no-arg constructor,
+   its age, trees and driver are not BEAST inputs), which `BeastServiceRegistrationTest` already
+   records as a known gap.
+
+**Fix.** On branch `haoyuan/beast3-xml-export` of PhyloSpec (not yet merged), for 1–3 and the
+first half of 4: export registers the classpath services before parsing
+(`BEASTClassLoader.loadService(BEASTInterface.class)`); `MrcaAgeValue` takes its clade as a
+`TaxonSet` of the tree's own taxa; taxa of the same name share one `Taxon` object
+(`BEASTState.taxon`); the tree is compared with `rootAge` in `initAndValidate`. With a CLI built
+from that branch, 15 of the 16 examples export and reload, including both multi-tree examples
+and taxon names with spaces; only `prior/yule-root-age` still fails, on `RootAgeOperator`.
+
+**Still open.** Making `RootAgeOperator` loadable from XML, so that root-conditioned trees
+export too.
