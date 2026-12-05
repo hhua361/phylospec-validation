@@ -225,3 +225,53 @@ extends `NonNegativeReal`.
 **Workaround.** `fixed-tree/gamma` gives the shape a LogNormal prior.
 
 **Open.** Fix `ExponentialTile` to create a `PositiveReal` state node, as the core type says.
+
+## BEAST X: an element of a sampled vector cannot be used, nor a rate computed from one
+
+Found while writing `fixed-tree/partitions` on 2026-12-05 (PhyloSpec `main` @ `79c9411c`).
+
+**Symptom.** `phylospec check --engine beastx` rejects the partition rates that the `rate`
+argument of `PhyloCTMC` suggests, `rate=3.0 * w[1]` for `Simplex w ~ Dirichlet(...)`, with
+"Unsupported operation ... (expected type List<?>)" at `w[1]`. BEAST 3 accepts the script. Any
+use of an element of a sampled vector fails the same way, for example
+`Real x ~ Normal(mean=w[1], sd=1.0)`.
+
+**Cause.** Two gaps in PhyloSpec's BEAST X integration, not in BEAST X itself:
+
+1. `IndexedTile` indexes only fixed lists. A sampled vector is a BEAST X `Parameter`, which it
+   does not take.
+2. `PhyloCTMC`'s `rate` takes a single parameter. A value computed from sampled values, such as
+   `2.0 * r`, is an RPN calculator, which the site model cannot use, so it is rejected
+   (`BeastXLikelihoodCoverageTest.rateComputedFromSampledValuesIsRejected`).
+
+BEAST X can express both: `vectorSlice` takes one element of a parameter, as
+`GTRRelativeRatesTile` already does for GTR rates, and `productParameter` multiplies parameters.
+The difficulty is XML export: most XML builders write a parameter that is not a state node as
+its current value. A slice or product passed to them would be written as its starting value and
+stay fixed during MCMC, without an error. Today `BeastXParameters.toParameter` prevents this by
+rejecting values computed from sampled ones.
+
+**Workaround.** `fixed-tree/partitions` samples two rates relative to a third fixed at 1.
+
+**Open.** How BEAST X XML export should write values derived from sampled parameters (slices,
+products) in general, so that indexing and computed rates can be supported without the silent
+freezing above. To discuss before fixing; then add a simplex version of `fixed-tree/partitions`.
+
+## BEAST X: a run with more than one tree likelihood does not exit
+
+Found while writing `fixed-tree/partitions` on 2026-12-05 (PhyloSpec `main` @ `79c9411c`).
+
+**Symptom.** `phylospec run --engine beastx` on a model with several `PhyloCTMC` likelihoods
+finishes the chain, writes the full log and records the run as succeeded in `run.json`, but the
+process never exits, so the command does not return.
+
+**Cause.** With more than one likelihood, BEAST X's `CompoundLikelihood` evaluates them on a
+fixed thread pool whose threads are not daemon threads and are never shut down. BEAST X's own
+command line ends with `System.exit`, but `BeastXRunTool.main` in PhyloSpec returns normally on
+success, so the JVM waits for the idle pool threads forever (seen with `jstack`: three
+`pool-1-thread` workers waiting for tasks, `DestroyJavaVM` waiting).
+
+**Workaround.** Add `-Dthread.count=0` to `JAVA_TOOL_OPTIONS`. BEAST X then computes the
+likelihoods in one thread, creates no pool, and the run exits. The likelihood is unchanged.
+
+**Open.** Exit explicitly at the end of a successful `BeastXRunTool` run, as BEAST X does.
