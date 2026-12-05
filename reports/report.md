@@ -17,7 +17,7 @@ BEAST runtime v2.8.0 beta7
 | BirthDeath | prior/birth-death | PASS |
 | Categorical | prior/discrete | PASS |
 | Cauchy | prior/transformed | PASS |
-| Coalescent | prior/coalescent, prior/coalescent-function | PASS |
+| Coalescent | prior/coalescent, prior/coalescent-function, tree/coalescent | PASS |
 | Dirichlet | fixed-tree/f81, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, prior/vector | PASS |
 | DiscreteGammaInv | fixed-tree/gamma | PASS |
 | DiscreteUniform | prior/discrete | PASS |
@@ -29,11 +29,11 @@ BEAST runtime v2.8.0 beta7
 | LogNormal(mean) | fixed-tree/relaxed-clock, prior/continuous | PASS |
 | Normal | prior/continuous, prior/hierarchical, prior/transformed, prior/vector | PASS |
 | Offset | prior/hierarchical, prior/transformed | PASS |
-| PhyloCTMC | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, tree/yule | PASS |
+| PhyloCTMC | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, tree/coalescent, tree/yule | PASS |
 | Poisson | prior/discrete, prior/hierarchical, prior/vector | PASS |
 | RelaxedClock | fixed-tree/relaxed-clock | PASS |
 | SkylineCoalescent | prior/skyline, prior/skyline-classic | PASS |
-| StrictClock | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/wag, tree/yule | PASS |
+| StrictClock | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/wag, tree/coalescent, tree/yule | PASS |
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
 | Yule | prior/yule, prior/yule-root-age, tree/yule | PASS |
@@ -43,11 +43,11 @@ BEAST runtime v2.8.0 beta7
 | f81 | fixed-tree/f81 | PASS |
 | fromFasta | fixed-tree/k80 | PASS |
 | fromNewick | fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag | PASS |
-| fromNexus | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, tree/yule | PASS |
+| fromNexus | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, tree/coalescent, tree/yule | PASS |
 | fromTree | fixed-tree/f81 | PASS |
 | gtr | fixed-tree/gtr, fixed-tree/gtr-relative-rates | PASS |
 | hky | fixed-tree/hky | PASS |
-| jc69 | fixed-tree/gamma, fixed-tree/jc69, fixed-tree/partitions, fixed-tree/relaxed-clock, tree/yule | PASS |
+| jc69 | fixed-tree/gamma, fixed-tree/jc69, fixed-tree/partitions, fixed-tree/relaxed-clock, tree/coalescent, tree/yule | PASS |
 | jtt | fixed-tree/jtt | PASS |
 | k80 | fixed-tree/k80 | PASS |
 | lg | fixed-tree/lg | PASS |
@@ -60,7 +60,7 @@ BEAST runtime v2.8.0 beta7
 | subset | fixed-tree/partitions | PASS |
 | sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
 | sum(Vector<Real>) | prior/derived | PASS |
-| taxa | tree/yule | PASS |
+| taxa | tree/coalescent, tree/yule | PASS |
 | taxon | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
 | wag | fixed-tree/wag | PASS |
 
@@ -407,6 +407,13 @@ BEAST runtime v2.8.0 beta7
 | prior/yule | rootHeight | mean | beastx | expected 0.8589285714285714 | PASS | 0.857790 ± 0.0039 (ESS 8588) |
 | prior/yule | rootHeight | variance | beast3 | expected 0.13185551303854876 | PASS | 0.131185 ± 0.0028 (ESS 8591) |
 | prior/yule | rootHeight | variance | beastx | expected 0.13185551303854876 | PASS | 0.129772 ± 0.0026 (ESS 8353) |
+| tree/coalescent | likelihood | mean | beastx | beast3 | PASS | -6437.42 ± 0.026 (ESS 8128) vs -6437.43 ± 0.026 (ESS 8526) |
+| tree/coalescent | populationSize | mean | beastx | beast3 | PASS | 0.477373 ± 0.0017 (ESS 7553) vs 0.479011 ± 0.0016 (ESS 9093) |
+| tree/coalescent | populationSize | variance | beastx | beast3 | PASS | 0.0215358 ± 0.00059 (ESS 6840) vs 0.0221783 ± 0.00051 (ESS 8958) |
+| tree/coalescent | prior | mean | beastx | beast3 | PASS | -2.80456 ± 0.011 (ESS 7413) vs -2.81823 ± 0.0098 (ESS 8862) |
+| tree/coalescent | tree.height | mean | beastx | beast3 | PASS | 0.226923 ± 9.6e-05 (ESS 9187) vs 0.226857 ± 9.8e-05 (ESS 8704) |
+| tree/coalescent | tree.height | variance | beastx | beast3 | PASS | 8.44839e-05 ± 1.3e-06 (ESS 7955) vs 8.40130e-05 ± 1.2e-06 (ESS 9062) |
+| tree/coalescent | tree.treeLength | mean | beastx | beast3 | PASS | 1.44181 ± 0.00046 (ESS 9222) vs 1.44187 ± 0.00046 (ESS 9016) |
 | tree/yule | birthRate | mean | beastx | beast3 | PASS | 7.59716 ± 0.026 (ESS 7428) vs 7.65708 ± 0.023 (ESS 9070) |
 | tree/yule | birthRate | variance | beastx | beast3 | PASS | 4.88119 ± 0.099 (ESS 6614) vs 4.88289 ± 0.080 (ESS 8962) |
 | tree/yule | likelihood | mean | beastx | beast3 | PASS | -6437.41 ± 0.025 (ESS 8773) vs -6437.43 ± 0.025 (ESS 9047) |

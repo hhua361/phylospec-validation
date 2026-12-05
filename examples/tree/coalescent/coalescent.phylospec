@@ -1,0 +1,18 @@
+// The tree/yule model with the Yule prior replaced by a constant-size coalescent.
+// The clock rate is fixed at 1, so branch lengths and the population size are in substitutions
+// per site.
+Alignment data = fromNexus("data/primate-mtDNA.nex")
+Taxa taxa = taxa(alignment=data)
+
+PositiveReal populationSize ~ LogNormal(logMean=-1.0, logSd=1.0)
+Tree tree ~ Coalescent(populationSize=populationSize, taxa=taxa)
+
+Vector<Rate> branchRates ~ StrictClock(clockRate=1.0, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=jc69(), branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "coalescent"
+}
