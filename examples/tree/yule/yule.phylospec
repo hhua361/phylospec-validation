@@ -1,0 +1,19 @@
+// The fixed-tree/jc69 model with the tree sampled under a Yule prior instead of fixed.
+// The clock rate is fixed at 1, so branch lengths and the birth rate are in substitutions per
+// site: without dates or calibrations the data inform only rate times time, and sampling both
+// would leave the posterior to the prior along that ridge.
+Alignment data = fromNexus("data/primate-mtDNA.nex")
+Taxa taxa = taxa(alignment=data)
+
+PositiveReal birthRate ~ LogNormal(logMean=2.0, logSd=1.0)
+Tree tree ~ Yule(birthRate=birthRate, taxa=taxa)
+
+Vector<Rate> branchRates ~ StrictClock(clockRate=1.0, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=jc69(), branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "yule"
+}
