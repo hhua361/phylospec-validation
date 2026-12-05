@@ -1,0 +1,23 @@
+// fixed-tree/jc69 with gamma rate variation across sites: four discrete gamma categories with a
+// sampled shape and no invariant sites. Everything else is unchanged.
+Alignment data = fromNexus("data/primate-mtDNA.nex")
+
+// Ultrametric tree with root height 1.0, the same as in fixed-tree/jc69.
+Tree tree = fromNewick(newickString="(((((Homo_sapiens:0.1,Pan:0.1):0.1,Gorilla:0.2):0.1,(Pongo:0.15,Hylobates:0.15):0.15):0.3,(((Macaca_fuscata:0.1,M._mulatta:0.1):0.1,(M._fascicularis:0.1,M._sylvanus:0.1):0.1):0.2,Saimiri_sciureus:0.4):0.2):0.4,(Tarsius_syrichta:0.5,Lemur_catta:0.5):0.5);")
+
+PositiveReal clockRate ~ LogNormal(logMean=-1.0, logSd=1.0)
+
+// invariantProportion is left at its default of 0: BEAST X computes a non-zero proportion
+// incorrectly (CODEPhylo/phylospec#152).
+PositiveReal shape ~ LogNormal(logMean=0.0, logSd=1.0)
+Vector<Rate> siteRates ~ DiscreteGammaInv(shape=shape, numCategories=4, numSites=numSites(data))
+
+Vector<Rate> branchRates ~ StrictClock(clockRate=clockRate, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=jc69(), siteRates=siteRates, branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 100 give 100,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 100
+    String outputPrefix = "gamma"
+}

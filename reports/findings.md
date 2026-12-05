@@ -195,3 +195,33 @@ BEAST 3 for 10M steps, gives abHeight 0.9762 (expected 0.9891, about −2.3 of t
 standard error) and abcdHeight 1.3471 (expected 1.3506). For a root age with a LogNormal prior
 shared by a Yule and a birth-death tree, a short run from XML and one in memory agree within
 sampling error (root mean 1.054 and 1.037, expected 1.046).
+
+## BEAST 3: a value drawn from Exponential cannot be passed to a PositiveReal argument
+
+Found while writing `fixed-tree/gamma` on 2026-12-05 (PhyloSpec `main` @ `79c9411c`).
+
+**Symptom.** `phylospec check --engine beast3` rejects any script that passes a variable drawn
+from `Exponential` to an argument of type `PositiveReal`, with "Your engine cannot deal with the
+value you provided for the '<argument>' argument ... (expected type RealScalar<PositiveReal>)".
+BEAST X accepts the same scripts. Each of these fails on BEAST 3 only:
+
+| Script | Rejected argument |
+| --- | --- |
+| `shape ~ Exponential(rate=1.0)`, then `DiscreteGammaInv(shape=shape, ...)` | `shape` |
+| `clockRate ~ Exponential(rate=3.0)`, then `StrictClock(clockRate=clockRate, ...)` | `clockRate` |
+| `kappa ~ Exponential(rate=0.5)`, then `hky(kappa=kappa, ...)` | `kappa` |
+| `r ~ Exponential(rate=1.0)`, then `LogNormal(logMean=0.0, logSd=r)` | `logSd` |
+
+The first is BEAUti's default prior for the gamma shape. Drawing the same variables from
+`LogNormal` or `Gamma` works.
+
+**Cause.** The core library declares `Exponential` as `Distribution<PositiveReal>`, but
+`ExponentialTile` in PhyloSpec's BEAST 3 integration creates its state node as
+`RealScalarParam<NonNegativeReal>`, so it does not match inputs typed `RealScalar<PositiveReal>`.
+It is the only BEAST 3 distribution tile whose domain differs from the core type. BEAST 3 itself
+does not need it: its `Exponential` takes a `RealScalar<NonNegativeReal>`, and `PositiveReal`
+extends `NonNegativeReal`.
+
+**Workaround.** `fixed-tree/gamma` gives the shape a LogNormal prior.
+
+**Open.** Fix `ExponentialTile` to create a `PositiveReal` state node, as the core type says.
