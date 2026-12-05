@@ -1,0 +1,17 @@
+// The protein version of fixed-tree/jc69: ten mitochondrial protein sequences on a fixed tree, with
+// the WAG empirical amino-acid model and its own amino-acid frequencies. A strict clock is sampled.
+Alignment data = fromNexus("data/protein.nex")
+
+// Ultrametric tree with root height 1.0.
+Tree tree = fromNewick(newickString="((((((Cow:0.2,Whale:0.2):0.1,Seal:0.3):0.1,((Mouse:0.15,Rat:0.15):0.2,Human:0.35):0.05):0.2,Chicken:0.6):0.15,Frog:0.75):0.25,(Carp:0.4,Loach:0.4):0.6);")
+
+PositiveReal clockRate ~ LogNormal(logMean=-1.0, logSd=1.0)
+Vector<Rate> branchRates ~ StrictClock(clockRate=clockRate, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=wag(), branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 100 give 100,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 100
+    String outputPrefix = "wag"
+}
