@@ -184,5 +184,14 @@ export registers the classpath services before parsing
 from that commit, 15 of the 16 examples export and reload, including both multi-tree examples
 and taxon names with spaces; only `prior/yule-root-age` still fails, on `RootAgeOperator`.
 
-**Still open.** Making `RootAgeOperator` loadable from XML, so that root-conditioned trees
-export too.
+**Root-conditioned trees.** Fixed in
+[CODEPhylo/phylospec#172](https://github.com/CODEPhylo/phylospec/pull/172) (`main` @ `79c9411c`):
+`RootAgeOperator` takes its root age, trees and driver as BEAST inputs, has a no-arg
+constructor and is registered in `version.xml`. Exported XML cannot repeat an ID, so the native
+operator nested in it comes back renamed (`tree_operator_21`); the operator gives it its own ID
+again when loaded, so checkpoints keep the operator IDs of an in-memory run. With the CLI built from
+that commit, all 16 examples export. The exported `prior/yule-root-age` XML, run directly in
+BEAST 3 for 10M steps, gives abHeight 0.9762 (expected 0.9891, about −2.3 of the suite's
+standard error) and abcdHeight 1.3471 (expected 1.3506). For a root age with a LogNormal prior
+shared by a Yule and a birth-death tree, a short run from XML and one in memory agree within
+sampling error (root mean 1.054 and 1.037, expected 1.046).
