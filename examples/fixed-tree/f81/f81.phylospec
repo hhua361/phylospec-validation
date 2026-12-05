@@ -1,0 +1,19 @@
+// fixed-tree/jc69 with jc69() replaced by F81, sampled base frequencies with equal
+// transition and transversion rates, and the fixed tree read from a file instead of a string.
+// Everything else is unchanged.
+Alignment data = fromNexus("data/primate-mtDNA.nex")
+
+// The same ultrametric tree with root height 1.0 as in fixed-tree/jc69, as a Newick file.
+Tree tree = fromTree("data/primate.newick")
+
+PositiveReal clockRate ~ LogNormal(logMean=-1.0, logSd=1.0)
+Simplex baseFrequencies ~ Dirichlet(concentration=repeat(value=1.0, num=4))
+Vector<Rate> branchRates ~ StrictClock(clockRate=clockRate, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=f81(baseFrequencies=baseFrequencies), branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 100 give 100,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 100
+    String outputPrefix = "f81"
+}
