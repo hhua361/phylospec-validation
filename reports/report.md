@@ -26,11 +26,12 @@ BEAST runtime v2.8.0 beta7
 | Geometric | prior/discrete | PASS |
 | IID | prior/derived, prior/derived-integer-sum, prior/vector | PASS |
 | LogNormal(logMean) | prior/continuous, prior/hierarchical | PASS |
-| LogNormal(mean) | prior/continuous | PASS |
+| LogNormal(mean) | fixed-tree/relaxed-clock, prior/continuous | PASS |
 | Normal | prior/continuous, prior/hierarchical, prior/transformed, prior/vector | PASS |
 | Offset | prior/hierarchical, prior/transformed | PASS |
-| PhyloCTMC | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/k80 | PASS |
+| PhyloCTMC | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/k80, fixed-tree/relaxed-clock | PASS |
 | Poisson | prior/discrete, prior/hierarchical, prior/vector | PASS |
+| RelaxedClock | fixed-tree/relaxed-clock | PASS |
 | SkylineCoalescent | prior/skyline, prior/skyline-classic | PASS |
 | StrictClock | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/k80 | PASS |
 | Truncated | prior/transformed | PASS |
@@ -41,12 +42,12 @@ BEAST runtime v2.8.0 beta7
 | exponentialPopulationFunction | prior/coalescent-function | PASS |
 | f81 | fixed-tree/f81 | PASS |
 | fromFasta | fixed-tree/k80 | PASS |
-| fromNewick | fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/k80 | PASS |
-| fromNexus | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69 | PASS |
+| fromNewick | fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/k80, fixed-tree/relaxed-clock | PASS |
+| fromNexus | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/relaxed-clock | PASS |
 | fromTree | fixed-tree/f81 | PASS |
 | gtr | fixed-tree/gtr, fixed-tree/gtr-relative-rates | PASS |
 | hky | fixed-tree/hky | PASS |
-| jc69 | fixed-tree/gamma, fixed-tree/jc69 | PASS |
+| jc69 | fixed-tree/gamma, fixed-tree/jc69, fixed-tree/relaxed-clock | PASS |
 | k80 | fixed-tree/k80 | PASS |
 | log | prior/derived | PASS |
 | mrca | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
@@ -116,6 +117,11 @@ BEAST runtime v2.8.0 beta7
 | fixed-tree/k80 | kappa | mean | beastx | beast3 | PASS | 4.69132 ± 0.0010 (ESS 89669) vs 4.69322 ± 0.0010 (ESS 89850) |
 | fixed-tree/k80 | kappa | variance | beastx | beast3 | PASS | 0.0918948 ± 0.00045 (ESS 88899) vs 0.0920279 ± 0.00045 (ESS 89865) |
 | fixed-tree/k80 | likelihood | mean | beastx | beast3 | PASS | -6357.00 ± 0.0033 (ESS 89845) vs -6357.00 ± 0.0033 (ESS 89221) |
+| fixed-tree/relaxed-clock | clockRate | mean | beastx | beast3 | PASS | 0.373379 ± 0.0022 (ESS 1205) vs 0.371239 ± 0.0021 (ESS 1361) |
+| fixed-tree/relaxed-clock | clockRate | variance | beastx | beast3 | PASS | 0.00608522 ± 0.00044 (ESS 1292) vs 0.00594043 ± 0.00025 (ESS 3132) |
+| fixed-tree/relaxed-clock | likelihood | mean | beastx | beast3 | PASS | -6484.57 ± 0.014 (ESS 57805) vs -6484.61 ± 0.016 (ESS 42871) |
+| fixed-tree/relaxed-clock | rateSd | mean | beastx | beast3 | PASS | 0.740449 ± 0.0029 (ESS 2319) vs 0.737749 ± 0.0024 (ESS 3215) |
+| fixed-tree/relaxed-clock | rateSd | variance | beastx | beast3 | PASS | 0.0200061 ± 0.00087 (ESS 1720) vs 0.0188701 ± 0.00039 (ESS 6352) |
 | prior/birth-death | diversificationAb | mean | beast3 | expected 0.8233795091110382 | PASS | 0.822455 ± 0.0067 (ESS 8652) |
 | prior/birth-death | diversificationAb | mean | beastx | expected 0.8233795091110382 | PASS | 0.829070 ± 0.0066 (ESS 9027) |
 | prior/birth-death | diversificationAb | variance | beast3 | expected 0.3822640626979159 | PASS | 0.387637 ± 0.0095 (ESS 8603) |
