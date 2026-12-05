@@ -1,0 +1,18 @@
+// The tree/coalescent model with the constant population replaced by a skyline: three sampled
+// sizes that change at the fixed ages 0.05 and 0.15. The clock rate is fixed at 1, so ages and
+// sizes are in substitutions per site.
+Alignment data = fromNexus("data/primate-mtDNA.nex")
+Taxa taxa = taxa(alignment=data)
+
+Vector<PositiveReal> populationSizes ~ IID(base=LogNormal(logMean=-1.0, logSd=1.0), num=3)
+Tree tree ~ SkylineCoalescent(populationSizes=populationSizes, changeTimes=[0.05, 0.15], taxa=taxa)
+
+Vector<Rate> branchRates ~ StrictClock(clockRate=1.0, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=jc69(), branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "skyline"
+}
