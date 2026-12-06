@@ -14,7 +14,7 @@ BEAST runtime v2.8.0 beta7
 | Bernoulli | prior/discrete, prior/hierarchical | PASS |
 | Beta | prior/continuous, prior/hierarchical, prior/vector | PASS |
 | Binomial | prior/discrete, prior/hierarchical | PASS |
-| BirthDeath | prior/birth-death | PASS |
+| BirthDeath | prior/birth-death, tree/birth-death | PASS |
 | Categorical | prior/discrete | PASS |
 | Cauchy | prior/transformed | PASS |
 | Coalescent | prior/coalescent, prior/coalescent-function, tree/coalescent | PASS |
@@ -29,11 +29,11 @@ BEAST runtime v2.8.0 beta7
 | LogNormal(mean) | fixed-tree/relaxed-clock, prior/continuous | PASS |
 | Normal | prior/continuous, prior/hierarchical, prior/transformed, prior/vector | PASS |
 | Offset | prior/hierarchical, prior/transformed | PASS |
-| PhyloCTMC | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, tree/coalescent, tree/skyline, tree/yule | PASS |
+| PhyloCTMC | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, tree/birth-death, tree/coalescent, tree/skyline, tree/yule | PASS |
 | Poisson | prior/discrete, prior/hierarchical, prior/vector | PASS |
 | RelaxedClock | fixed-tree/relaxed-clock | PASS |
 | SkylineCoalescent | prior/skyline, prior/skyline-classic, tree/skyline | PASS |
-| StrictClock | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/wag, tree/coalescent, tree/skyline, tree/yule | PASS |
+| StrictClock | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/wag, tree/birth-death, tree/coalescent, tree/skyline, tree/yule | PASS |
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
 | Yule | prior/yule, prior/yule-root-age, tree/yule | PASS |
@@ -43,11 +43,11 @@ BEAST runtime v2.8.0 beta7
 | f81 | fixed-tree/f81 | PASS |
 | fromFasta | fixed-tree/k80 | PASS |
 | fromNewick | fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag | PASS |
-| fromNexus | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, tree/coalescent, tree/skyline, tree/yule | PASS |
+| fromNexus | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, tree/birth-death, tree/coalescent, tree/skyline, tree/yule | PASS |
 | fromTree | fixed-tree/f81 | PASS |
 | gtr | fixed-tree/gtr, fixed-tree/gtr-relative-rates | PASS |
 | hky | fixed-tree/hky | PASS |
-| jc69 | fixed-tree/gamma, fixed-tree/jc69, fixed-tree/partitions, fixed-tree/relaxed-clock, tree/coalescent, tree/skyline, tree/yule | PASS |
+| jc69 | fixed-tree/gamma, fixed-tree/jc69, fixed-tree/partitions, fixed-tree/relaxed-clock, tree/birth-death, tree/coalescent, tree/skyline, tree/yule | PASS |
 | jtt | fixed-tree/jtt | PASS |
 | k80 | fixed-tree/k80 | PASS |
 | lg | fixed-tree/lg | PASS |
@@ -60,7 +60,7 @@ BEAST runtime v2.8.0 beta7
 | subset | fixed-tree/partitions | PASS |
 | sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
 | sum(Vector<Real>) | prior/derived | PASS |
-| taxa | tree/coalescent, tree/skyline, tree/yule | PASS |
+| taxa | tree/birth-death, tree/coalescent, tree/skyline, tree/yule | PASS |
 | taxon | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
 | wag | fixed-tree/wag | PASS |
 
@@ -407,6 +407,14 @@ BEAST runtime v2.8.0 beta7
 | prior/yule | rootHeight | mean | beastx | expected 0.8589285714285714 | PASS | 0.857790 ± 0.0039 (ESS 8588) |
 | prior/yule | rootHeight | variance | beast3 | expected 0.13185551303854876 | PASS | 0.131185 ± 0.0028 (ESS 8591) |
 | prior/yule | rootHeight | variance | beastx | expected 0.13185551303854876 | PASS | 0.129772 ± 0.0026 (ESS 8353) |
+| tree/birth-death | diversificationRate | mean | beastx | beast3 | PASS | 6.58878 ± 0.025 (ESS 7193) vs 6.60941 ± 0.022 (ESS 9084) |
+| tree/birth-death | diversificationRate | variance | beastx | beast3 | PASS | 4.32759 ± 0.089 (ESS 6827) vs 4.25157 ± 0.071 (ESS 9043) |
+| tree/birth-death | likelihood | mean | beastx | beast3 | PASS | -6437.36 ± 0.026 (ESS 8122) vs -6437.40 ± 0.025 (ESS 8805) |
+| tree/birth-death | tree.height | mean | beastx | beast3 | PASS | 0.225852 ± 9.7e-05 (ESS 8657) vs 0.226070 ± 9.8e-05 (ESS 8882) |
+| tree/birth-death | tree.height | variance | beastx | beast3 | PASS | 8.09401e-05 ± 1.2e-06 (ESS 8808) vs 8.58160e-05 ± 1.3e-06 (ESS 8981) |
+| tree/birth-death | tree.treeLength | mean | beastx | beast3 | PASS | 1.44097 ± 0.00046 (ESS 8937) vs 1.44182 ± 0.00047 (ESS 8981) |
+| tree/birth-death | turnover | mean | beastx | beast3 | PASS | 0.227282 ± 0.00098 (ESS 8413) vs 0.225630 ± 0.00094 (ESS 8839) |
+| tree/birth-death | turnover | variance | beastx | beast3 | PASS | 0.00800454 ± 0.00017 (ESS 8210) vs 0.00780502 ± 0.00016 (ESS 8770) |
 | tree/coalescent | likelihood | mean | beastx | beast3 | PASS | -6437.42 ± 0.026 (ESS 8128) vs -6437.43 ± 0.026 (ESS 8526) |
 | tree/coalescent | populationSize | mean | beastx | beast3 | PASS | 0.477373 ± 0.0017 (ESS 7553) vs 0.479011 ± 0.0016 (ESS 9093) |
 | tree/coalescent | populationSize | variance | beastx | beast3 | PASS | 0.0215358 ± 0.00059 (ESS 6840) vs 0.0221783 ± 0.00051 (ESS 8958) |

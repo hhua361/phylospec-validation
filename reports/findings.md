@@ -275,3 +275,42 @@ success, so the JVM waits for the idle pool threads forever (seen with `jstack`:
 likelihoods in one thread, creates no pool, and the run exits. The likelihood is unchanged.
 
 **Open.** Exit explicitly at the end of a successful `BeastXRunTool` run, as BEAST X does.
+
+## Core: BirthDeath takes the turnover as a PositiveReal
+
+Found while writing `tree/birth-death` on 2026-12-05 (PhyloSpec `main` @ `79c9411c`).
+
+**Symptom.** `Probability turnover ~ Beta(alpha=2.0, beta=2.0)` passed to
+`BirthDeath(diversificationRate=..., turnover=turnover, taxa=...)` is rejected by the type checker
+on both engines ("Wrong argument type for function `BirthDeath` and argument `turnover`").
+Declaring it `PositiveReal turnover ~ Beta(...)` is rejected too. A turnover of 1 or more is
+accepted, but neither engine can then compute the density: with turnover 1.5 fixed, BEAST 3
+cannot find a starting state and BEAST X reports a tree prior of −Infinity.
+
+**Cause.** The core library declares `turnover` (death rate divided by birth rate) as
+`PositiveReal`, while the model needs it below 1. The BEAST 3 tile takes
+`RealScalar<? extends PositiveReal>`; the BEAST X tile `RealScalar<? extends NonNegativeReal>`.
+
+**Workaround.** `tree/birth-death` gives the turnover a LogNormal prior with about 1e-4 of its
+mass above 1, as PhyloSpec's own tests do (`SpeciationLiveParametersTest`).
+
+**Open.** Whether the core type should be `Probability` (or a type for [0, 1)). That would reject
+scripts that now draw the turnover from a `PositiveReal` distribution, so it needs a decision.
+
+## BEAST X: the birth-death density differs from BEAST 3's by a constant
+
+Found while writing `tree/birth-death` on 2026-12-05 (PhyloSpec `main` @ `79c9411c`).
+
+**Symptom.** With the same model, the logged `prior` of BEAST X is lower than BEAST 3's by about
+9.88 on 12 taxa, while every sampled parameter and tree statistic agrees.
+
+**Cause.** BEAST's `BirthDeathGernhard08Model` has a tree type that only changes a constant.
+PhyloSpec's BEAST 3 integration leaves BEAST 3's default, `unscaled`; its BEAST X integration
+sets `LABELED`. An independent calculation reproduces both logged priors within 1e-13 and gives
+the difference as log((n − 1)! / 2^(n − 1)), 9.8777 for n = 12.
+
+**Effect.** None on the posterior. Prior, posterior and marginal likelihood values differ between
+the engines by this constant, so they cannot be compared across engines for birth-death models.
+The Yule prior does not differ (`tree/yule` compares the prior mean and passes).
+
+**Open.** Whether the two integrations should use the same tree type.

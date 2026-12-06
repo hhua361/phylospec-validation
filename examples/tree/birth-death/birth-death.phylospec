@@ -1,0 +1,23 @@
+// The tree/yule model with the Yule prior replaced by a birth-death prior in its diversification
+// form, with both the diversification rate and the turnover sampled. Every extant taxon is
+// sampled (the default). The clock rate is fixed at 1, so ages and rates are in substitutions per
+// site.
+// BirthDeath takes the turnover as a PositiveReal, so it cannot have a Beta prior. Its LogNormal
+// prior puts about 1e-4 of its mass above 1, where neither engine can compute the density
+// (see README).
+Alignment data = fromNexus("data/primate-mtDNA.nex")
+Taxa taxa = taxa(alignment=data)
+
+PositiveReal diversificationRate ~ LogNormal(logMean=2.0, logSd=1.0)
+PositiveReal turnover ~ LogNormal(logMean=-1.5, logSd=0.4)
+Tree tree ~ BirthDeath(diversificationRate=diversificationRate, turnover=turnover, taxa=taxa)
+
+Vector<Rate> branchRates ~ StrictClock(clockRate=1.0, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=jc69(), branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "birth-death"
+}
