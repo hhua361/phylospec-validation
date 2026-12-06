@@ -1,0 +1,17 @@
+// Two weighted Dirichlet vectors sampled without data, one for each form of the weights: real
+// weights with the default weighted mean 1, and integer weights, as partition site counts are,
+// with weighted mean 2. Each vector is a fixed rescaling of a Dirichlet draw, so every element
+// has an exact mean and variance.
+Vector<PositiveReal> realWeights = [2.0, 1.0, 3.0]
+Vector<PositiveInteger> siteCounts = [5, 1, 2]
+
+Vector<PositiveReal> rReal ~ WeightedDirichlet(concentration=[1.0, 2.0, 3.0], weights=realWeights)
+Vector<PositiveReal> rInt ~ WeightedDirichlet(concentration=[2.0, 2.0, 1.0], weights=siteCounts, mean=2.0)
+
+// BEAST X has no WeightedDirichlet, so only BEAST 3 runs this script.
+// 10,000,000 steps logged every 1,000 give 10,001 samples per element.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "weighted-dirichlet"
+}

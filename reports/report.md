@@ -37,6 +37,7 @@ BEAST runtime v2.8.0 beta7
 | StrictClock | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/wag, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
+| WeightedDirichlet | prior/weighted-dirichlet | PASS |
 | Yule | prior/clade-calibration, prior/yule, prior/yule-root-age, tree/calibration, tree/yule | PASS |
 | age | prior/tip-ages | PASS |
 | constantPopulationFunction | prior/coalescent-function | PASS |
@@ -418,6 +419,18 @@ BEAST runtime v2.8.0 beta7
 | prior/vector | xPoisson.3 | mean | beastx | expected 2.5 | PASS | 2.47717 ± 0.017 (ESS 8971) |
 | prior/vector | xPoisson.3 | variance | beast3 | expected 2.5 | PASS | 2.47153 ± 0.041 (ESS 9186) |
 | prior/vector | xPoisson.3 | variance | beastx | expected 2.5 | PASS | 2.48056 ± 0.044 (ESS 8134) |
+| prior/weighted-dirichlet | rInt.1 | mean | beast3 | expected 1.28 | PASS | 1.28370 ± 0.0067 (ESS 9097) |
+| prior/weighted-dirichlet | rInt.1 | variance | beast3 | expected 0.4096 | PASS | 0.402851 ± 0.0048 (ESS 9393) |
+| prior/weighted-dirichlet | rInt.2 | mean | beast3 | expected 6.4 | PASS | 6.37530 ± 0.033 (ESS 9111) |
+| prior/weighted-dirichlet | rInt.2 | variance | beast3 | expected 10.24 | PASS | 10.1483 ± 0.12 (ESS 9125) |
+| prior/weighted-dirichlet | rInt.3 | mean | beast3 | expected 1.6 | PASS | 1.60311 ± 0.014 (ESS 9023) |
+| prior/weighted-dirichlet | rInt.3 | variance | beast3 | expected 1.7066666666666668 | PASS | 1.68412 ± 0.028 (ESS 9205) |
+| prior/weighted-dirichlet | rReal.1 | mean | beast3 | expected 0.5 | PASS | 0.495980 ± 0.0044 (ESS 8802) |
+| prior/weighted-dirichlet | rReal.1 | variance | beast3 | expected 0.17857142857142858 | PASS | 0.172510 ± 0.0032 (ESS 9012) |
+| prior/weighted-dirichlet | rReal.2 | mean | beast3 | expected 2.0 | PASS | 2.01268 ± 0.011 (ESS 8930) |
+| prior/weighted-dirichlet | rReal.2 | variance | beast3 | expected 1.1428571428571428 | PASS | 1.14682 ± 0.016 (ESS 8978) |
+| prior/weighted-dirichlet | rReal.3 | mean | beast3 | expected 1.0 | PASS | 0.998452 ± 0.0041 (ESS 8475) |
+| prior/weighted-dirichlet | rReal.3 | variance | beast3 | expected 0.14285714285714285 | PASS | 0.141393 ± 0.0018 (ESS 8621) |
 | prior/yule-root-age | abHeight | mean | beast3 | expected 0.9891271398138853 | PASS | 0.988712 ± 0.0057 (ESS 8677) |
 | prior/yule-root-age | abHeight | mean | beastx | expected 0.9891271398138853 | PASS | 0.994259 ± 0.0057 (ESS 8570) |
 | prior/yule-root-age | abHeight | variance | beast3 | expected 0.2815080198004577 | PASS | 0.280198 ± 0.0024 (ESS 8006) |
