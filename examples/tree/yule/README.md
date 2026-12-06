@@ -30,6 +30,12 @@ frequencies from the two `.trees` files also agreed: all clades within 0.015, in
 uncertain position of the root (Strepsirrhini plus Tarsius as sister to the rest in about 75% of
 the samples).
 
+In the 10,000,000-step runs of all four tree examples, BEAST X sampled the alternative root
+(Lemur, Tarsius and Saimiri as a clade) less often than BEAST 3, by up to 2.8 standard errors
+(batch means). A 40,000,000-step run of this example removed the gap: 0.2132 in BEAST 3 and
+0.2147 in BEAST X, standard error 0.002 each (z +0.5), and the trace columns all agreed within
+1.3 standard errors. The earlier gaps were noise.
+
 ## Mixing
 
 The chain mixes quickly: a 1,000,000-step trial gives about 900 effective samples out of 901
