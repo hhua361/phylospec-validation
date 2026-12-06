@@ -1,0 +1,20 @@
+// The tree/yule model with a sampled clock rate and the root age calibrated to 50-70 million
+// years: without dates the data inform only rate times time, and the calibration sets the time
+// scale. Branch lengths are in millions of years.
+Alignment data = fromNexus("data/primate-mtDNA.nex")
+Taxa taxa = taxa(alignment=data)
+
+PositiveReal birthRate ~ LogNormal(logMean=-3.5, logSd=1.0)
+Rate clockRate ~ LogNormal(logMean=-5.5, logSd=1.0)
+Tree tree ~ Yule(birthRate=birthRate, taxa=taxa)
+Age root = rootAge(tree=tree) observed between [50.0, 70.0]
+
+Vector<Rate> branchRates ~ StrictClock(clockRate=clockRate, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=jc69(), branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "calibration"
+}

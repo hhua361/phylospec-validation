@@ -314,3 +314,49 @@ the engines by this constant, so they cannot be compared across engines for birt
 The Yule prior does not differ (`tree/yule` compares the prior mean and passes).
 
 **Open.** Whether the two integrations should use the same tree type.
+
+## BEAST X: a root-calibrated tree did not start inside its calibration
+
+Found while writing `tree/calibration` on 2026-12-06 (PhyloSpec `main` @ `79c9411c`).
+
+**Symptom.** With `rootAge(tree=tree) observed between [50.0, 70.0]`, BEAST X stopped before
+the first step: "The initial posterior is zero", with `UniformDistributionModel(rootAge)=-Inf`.
+BEAST 3 ran the same script.
+
+**Cause.** PhyloSpec's BEAST X integration wrote the calibration into the prior but left the
+starting tree as it was: a fixed Newick tree with internal nodes at heights 1 to 4 for every
+tree prior except the coalescent, which simulates one from the population size. A root age of 4
+lies outside most calibrations. BEAST X starts from the tree in its XML as it is; BEAUti writes
+a starting tree compatible with the calibrations instead. BEAST 3's random starting tree already
+respects the calibration. The existing PhyloSpec tests used calibrations such as [3, 8] and
+[1, 10], which contain 4, so they did not show it.
+
+**Fix.** [PhyloSpec #174](https://github.com/CODEPhylo/phylospec/pull/174): the starting tree of a
+root-calibrated tree is wrapped in BEAST X's `rescaledTree`, which puts the root at the middle of
+the part of the calibration above the oldest tip and spaces the other nodes below it. A
+calibration not above the oldest tip is reported when the XML is written. The same change makes
+the value of `Age root = rootAge(tree) observed between [...]` follow the tree, as it does in
+BEAST 3; before, it was a copy of the starting root age.
+
+**Still open.** BEAST X's clade calibrations, `mrca(...) observed between [...]`, have the same
+starting-tree problem. They are not fixed: nested clade intervals need ordering, and BEAST 3 has
+no clade calibration to compare with.
+
+## BEAST 3 counts a calibration in the likelihood, BEAST X in the prior
+
+Found while writing `tree/calibration` on 2026-12-06.
+
+**Symptom.** In `tree/calibration`, BEAST 3's logged `likelihood` is about 3.0 lower than BEAST
+X's and its `prior` about 3.0 higher, while the posterior and every parameter agree.
+
+**Cause.** BEAST 3's `RootObservedBetweenTile` adds the calibration's `MRCAPrior` with
+`addLikelihoodDistribution`; BEAST X's adds the `DistributionLikelihood` to the prior. The
+difference is the Uniform density, −log(70 − 50) = −2.9957: a separate calculation reproduces
+BEAST 3's prior without it and BEAST X's prior with it, within 1e-12.
+
+**Effect.** None on the posterior. The likelihood and prior columns cannot be compared across
+engines for calibrated trees, and a marginal likelihood estimate that treats the likelihood
+column as the data likelihood would differ.
+
+**Open.** Which column a calibration belongs in. In PhyloSpec it is written `observed`, as data
+are, which suggests the likelihood; BEAUti puts calibrations in the prior.
