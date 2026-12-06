@@ -1,0 +1,22 @@
+// Five taxa read with their sampling dates from a FASTA file, under a constant-size coalescent
+// sampled without data. The ages of three tips are logged: each must equal the youngest date
+// minus the tip's date in every sample, whatever the tree.
+Alignment data = fromFasta(file="data/dated.fasta", date=parse(regex=".*_(\d+(?:\.\d+)?)$"))
+Taxa taxa = taxa(alignment=data)
+Tree tree ~ Coalescent(populationSize=1.0, taxa=taxa)
+
+NonNegativeReal ageA = age(node="a_2000", tree=tree)
+NonNegativeReal ageD = age(node="d_1990.25", tree=tree)
+NonNegativeReal ageE = age(node="e_1985.75", tree=tree)
+
+// One logger per value: BEAST X logs a computed value only in a fileLogger, and BEAST 3 names it
+// after its function, so separate files keep the columns apart. The ages do not change, so
+// 100,000 steps logged every 100 (1,001 samples) are enough.
+mcmc {
+    Integer chainLength = 100000
+    Integer defaultLogEvery = 100
+    String outputPrefix = "tip-ages"
+    Logger aLogger = fileLogger(logEvery=100, file="age-a.log", parameters=[ageA])
+    Logger dLogger = fileLogger(logEvery=100, file="age-d.log", parameters=[ageD])
+    Logger eLogger = fileLogger(logEvery=100, file="age-e.log", parameters=[ageE])
+}

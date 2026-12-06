@@ -17,7 +17,7 @@ BEAST runtime v2.8.0 beta7
 | BirthDeath | prior/birth-death, tree/birth-death | PASS |
 | Categorical | prior/discrete | PASS |
 | Cauchy | prior/transformed | PASS |
-| Coalescent | prior/coalescent, prior/coalescent-function, tree/coalescent, tree/exponential-growth, tree/tip-dates | PASS |
+| Coalescent | prior/coalescent, prior/coalescent-function, prior/tip-ages, tree/coalescent, tree/exponential-growth, tree/tip-dates | PASS |
 | Dirichlet | fixed-tree/f81, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, prior/vector | PASS |
 | DiscreteGammaInv | fixed-tree/gamma | PASS |
 | DiscreteUniform | prior/discrete | PASS |
@@ -37,11 +37,12 @@ BEAST runtime v2.8.0 beta7
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
 | Yule | prior/yule, prior/yule-root-age, tree/calibration, tree/yule | PASS |
+| age | prior/tip-ages | PASS |
 | constantPopulationFunction | prior/coalescent-function | PASS |
 | exp | prior/derived | PASS |
 | exponentialPopulationFunction | prior/coalescent-function, tree/exponential-growth | PASS |
 | f81 | fixed-tree/f81 | PASS |
-| fromFasta | fixed-tree/k80 | PASS |
+| fromFasta | fixed-tree/k80, prior/tip-ages | PASS |
 | fromNewick | fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag | PASS |
 | fromNexus | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/lg, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
 | fromTree | fixed-tree/f81 | PASS |
@@ -60,7 +61,7 @@ BEAST runtime v2.8.0 beta7
 | subset | fixed-tree/partitions | PASS |
 | sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
 | sum(Vector<Real>) | prior/derived | PASS |
-| taxa | tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
+| taxa | prior/tip-ages, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
 | taxon | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
 | wag | fixed-tree/wag | PASS |
 
@@ -311,6 +312,18 @@ BEAST runtime v2.8.0 beta7
 | prior/skyline | rootHeight | mean | beastx | expected 1.9305344912807856 | PASS | 1.93394 ± 0.0070 (ESS 8739) |
 | prior/skyline | rootHeight | variance | beast3 | expected 0.42198566415478833 | PASS | 0.424855 ± 0.0099 (ESS 9006) |
 | prior/skyline | rootHeight | variance | beastx | expected 0.42198566415478833 | PASS | 0.429992 ± 0.010 (ESS 8519) |
+| prior/tip-ages | ageA | mean | beast3 | expected 0.0 | PASS | 0.00000 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageA | mean | beastx | expected 0.0 | PASS | 0.00000 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageA | variance | beast3 | expected 0.0 | PASS | 0.00000 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageA | variance | beastx | expected 0.0 | PASS | 0.00000 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageD | mean | beast3 | expected 9.75 | PASS | 9.75000 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageD | mean | beastx | expected 9.75 | PASS | 9.75000 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageD | variance | beast3 | expected 0.0 | PASS | 0.00000 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageD | variance | beastx | expected 0.0 | PASS | 0.00000 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageE | mean | beast3 | expected 14.25 | PASS | 14.2500 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageE | mean | beastx | expected 14.25 | PASS | 14.2500 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageE | variance | beast3 | expected 0.0 | PASS | 0.00000 ± 0.0 (ESS 901) |
+| prior/tip-ages | ageE | variance | beastx | expected 0.0 | PASS | 0.00000 ± 0.0 (ESS 901) |
 | prior/transformed | xOffset | mean | beast3 | expected 1.0 | PASS | 1.00959 ± 0.015 (ESS 9105) |
 | prior/transformed | xOffset | mean | beastx | expected 1.0 | PASS | 1.01985 ± 0.015 (ESS 8716) |
 | prior/transformed | xOffset | variance | beast3 | expected 2.0 | PASS | 1.95045 ± 0.045 (ESS 9291) |
@@ -407,62 +420,62 @@ BEAST runtime v2.8.0 beta7
 | prior/yule | rootHeight | mean | beastx | expected 0.8589285714285714 | PASS | 0.857790 ± 0.0039 (ESS 8588) |
 | prior/yule | rootHeight | variance | beast3 | expected 0.13185551303854876 | PASS | 0.131185 ± 0.0028 (ESS 8591) |
 | prior/yule | rootHeight | variance | beastx | expected 0.13185551303854876 | PASS | 0.129772 ± 0.0026 (ESS 8353) |
-| tree/birth-death | diversificationRate | mean | beastx | beast3 | PASS | 6.58878 ± 0.025 (ESS 7193) vs 6.60941 ± 0.022 (ESS 9084) |
-| tree/birth-death | diversificationRate | variance | beastx | beast3 | PASS | 4.32759 ± 0.089 (ESS 6827) vs 4.25157 ± 0.071 (ESS 9043) |
-| tree/birth-death | likelihood | mean | beastx | beast3 | PASS | -6437.36 ± 0.026 (ESS 8122) vs -6437.40 ± 0.025 (ESS 8805) |
-| tree/birth-death | tree.height | mean | beastx | beast3 | PASS | 0.225852 ± 9.7e-05 (ESS 8657) vs 0.226070 ± 9.8e-05 (ESS 8882) |
-| tree/birth-death | tree.height | variance | beastx | beast3 | PASS | 8.09401e-05 ± 1.2e-06 (ESS 8808) vs 8.58160e-05 ± 1.3e-06 (ESS 8981) |
-| tree/birth-death | tree.treeLength | mean | beastx | beast3 | PASS | 1.44097 ± 0.00046 (ESS 8937) vs 1.44182 ± 0.00047 (ESS 8981) |
-| tree/birth-death | turnover | mean | beastx | beast3 | PASS | 0.227282 ± 0.00098 (ESS 8413) vs 0.225630 ± 0.00094 (ESS 8839) |
-| tree/birth-death | turnover | variance | beastx | beast3 | PASS | 0.00800454 ± 0.00017 (ESS 8210) vs 0.00780502 ± 0.00016 (ESS 8770) |
-| tree/calibration | birthRate | mean | beastx | beast3 | PASS | 0.0295557 ± 0.00011 (ESS 6499) vs 0.0294354 ± 9.6e-05 (ESS 8654) |
-| tree/calibration | birthRate | variance | beastx | beast3 | PASS | 7.87747e-05 ± 1.5e-06 (ESS 6968) vs 7.93298e-05 ± 1.4e-06 (ESS 9075) |
-| tree/calibration | clockRate | mean | beastx | beast3 | PASS | 0.00384673 ± 4.4e-06 (ESS 8385) vs 0.00383803 ± 5.7e-06 (ESS 5001) |
-| tree/calibration | clockRate | variance | beastx | beast3 | PASS | 1.62646e-07 ± 1.8e-09 (ESS 9192) vs 1.61807e-07 ± 1.9e-09 (ESS 8800) |
-| tree/calibration | posterior | mean | beastx | beast3 | PASS | -6483.49 ± 0.028 (ESS 8981) vs -6483.52 ± 0.030 (ESS 8057) |
-| tree/calibration | tree.height | mean | beastx | beast3 | PASS | 59.2786 ± 0.063 (ESS 8340) vs 59.4130 ± 0.081 (ESS 5040) |
-| tree/calibration | tree.height | variance | beastx | beast3 | PASS | 32.7559 ± 0.32 (ESS 8663) vs 33.1969 ± 0.32 (ESS 8882) |
-| tree/calibration | tree.treeLength | mean | beastx | beast3 | PASS | 378.497 ± 0.41 (ESS 8368) vs 379.400 ± 0.54 (ESS 4910) |
-| tree/coalescent | likelihood | mean | beastx | beast3 | PASS | -6437.42 ± 0.026 (ESS 8128) vs -6437.43 ± 0.026 (ESS 8526) |
-| tree/coalescent | populationSize | mean | beastx | beast3 | PASS | 0.477373 ± 0.0017 (ESS 7553) vs 0.479011 ± 0.0016 (ESS 9093) |
-| tree/coalescent | populationSize | variance | beastx | beast3 | PASS | 0.0215358 ± 0.00059 (ESS 6840) vs 0.0221783 ± 0.00051 (ESS 8958) |
-| tree/coalescent | prior | mean | beastx | beast3 | PASS | -2.80456 ± 0.011 (ESS 7413) vs -2.81823 ± 0.0098 (ESS 8862) |
-| tree/coalescent | tree.height | mean | beastx | beast3 | PASS | 0.226923 ± 9.6e-05 (ESS 9187) vs 0.226857 ± 9.8e-05 (ESS 8704) |
-| tree/coalescent | tree.height | variance | beastx | beast3 | PASS | 8.44839e-05 ± 1.3e-06 (ESS 7955) vs 8.40130e-05 ± 1.2e-06 (ESS 9062) |
-| tree/coalescent | tree.treeLength | mean | beastx | beast3 | PASS | 1.44181 ± 0.00046 (ESS 9222) vs 1.44187 ± 0.00046 (ESS 9016) |
-| tree/exponential-growth | growthRate | mean | beastx | beast3 | PASS | 11.4454 ± 0.068 (ESS 3870) vs 11.5163 ± 0.044 (ESS 9141) |
-| tree/exponential-growth | growthRate | variance | beastx | beast3 | PASS | 17.7301 ± 0.32 (ESS 6354) vs 17.5652 ± 0.27 (ESS 8619) |
-| tree/exponential-growth | likelihood | mean | beastx | beast3 | PASS | -6437.42 ± 0.025 (ESS 9058) vs -6437.34 ± 0.025 (ESS 9080) |
-| tree/exponential-growth | populationSize | mean | beastx | beast3 | PASS | 1.11800 ± 0.010 (ESS 3324) vs 1.12213 ± 0.0062 (ESS 8573) |
-| tree/exponential-growth | populationSize | variance | beastx | beast3 | PASS | 0.330788 ± 0.018 (ESS 4877) vs 0.324488 ± 0.011 (ESS 8751) |
-| tree/exponential-growth | prior | mean | beastx | beast3 | PASS | -3.67823 ± 0.018 (ESS 4692) vs -3.68491 ± 0.013 (ESS 8768) |
-| tree/exponential-growth | tree.height | mean | beastx | beast3 | PASS | 0.226159 ± 0.00010 (ESS 7760) vs 0.226136 ± 9.5e-05 (ESS 9109) |
-| tree/exponential-growth | tree.height | variance | beastx | beast3 | PASS | 8.37849e-05 ± 1.2e-06 (ESS 8918) vs 8.29737e-05 ± 1.3e-06 (ESS 8202) |
-| tree/exponential-growth | tree.treeLength | mean | beastx | beast3 | PASS | 1.44148 ± 0.00048 (ESS 8407) vs 1.44137 ± 0.00046 (ESS 9206) |
-| tree/skyline | likelihood | mean | beastx | beast3 | PASS | -6437.40 ± 0.026 (ESS 8216) vs -6437.44 ± 0.026 (ESS 8865) |
-| tree/skyline | populationSizes.1 | mean | beastx | beast3 | PASS | 1.01096 ± 0.015 (ESS 1828) vs 0.993698 ± 0.0067 (ESS 8503) |
-| tree/skyline | populationSizes.1 | variance | beastx | beast3 | PASS | 0.388476 ± 0.036 (ESS 2282) vs 0.384721 ± 0.028 (ESS 7768) |
-| tree/skyline | populationSizes.2 | mean | beastx | beast3 | PASS | 0.491565 ± 0.0065 (ESS 1827) vs 0.482468 ± 0.0028 (ESS 8769) |
-| tree/skyline | populationSizes.2 | variance | beastx | beast3 | PASS | 0.0766815 ± 0.0097 (ESS 1261) vs 0.0682337 ± 0.0029 (ESS 9179) |
-| tree/skyline | populationSizes.3 | mean | beastx | beast3 | PASS | 0.146376 ± 0.0025 (ESS 1887) vs 0.146649 ± 0.0011 (ESS 9245) |
-| tree/skyline | populationSizes.3 | variance | beastx | beast3 | PASS | 0.0121949 ± 0.0026 (ESS 2327) vs 0.0106492 ± 0.00073 (ESS 9128) |
-| tree/skyline | prior | mean | beastx | beast3 | PASS | 0.157906 ± 0.041 (ESS 2253) vs 0.234939 ± 0.020 (ESS 8421) |
-| tree/skyline | tree.height | mean | beastx | beast3 | PASS | 0.226167 ± 9.6e-05 (ESS 8713) vs 0.226425 ± 9.7e-05 (ESS 8335) |
-| tree/skyline | tree.height | variance | beastx | beast3 | PASS | 8.02636e-05 ± 1.2e-06 (ESS 9055) vs 7.80971e-05 ± 1.2e-06 (ESS 8499) |
-| tree/skyline | tree.treeLength | mean | beastx | beast3 | PASS | 1.43950 ± 0.00048 (ESS 8099) vs 1.44029 ± 0.00050 (ESS 7400) |
-| tree/tip-dates | clockRate | mean | beastx | beast3 | PASS | 0.00185086 ± 4.2e-06 (ESS 2178) vs 0.00184469 ± 2.4e-06 (ESS 6897) |
-| tree/tip-dates | clockRate | variance | beastx | beast3 | PASS | 3.81920e-08 ± 7.5e-10 (ESS 5097) vs 3.88699e-08 ± 6.2e-10 (ESS 7999) |
-| tree/tip-dates | likelihood | mean | beastx | beast3 | PASS | -2603.10 ± 0.044 (ESS 6812) vs -2603.02 ± 0.040 (ESS 8009) |
-| tree/tip-dates | populationSize | mean | beastx | beast3 | PASS | 26.0296 ± 0.12 (ESS 3756) vs 26.2108 ± 0.078 (ESS 8247) |
-| tree/tip-dates | populationSize | variance | beastx | beast3 | PASS | 50.8006 ± 1.4 (ESS 5806) vs 50.2038 ± 1.1 (ESS 8612) |
-| tree/tip-dates | prior | mean | beastx | beast3 | PASS | -88.1684 ± 0.071 (ESS 2105) vs -88.2796 ± 0.039 (ESS 7163) |
-| tree/tip-dates | tree.height | mean | beastx | beast3 | PASS | 57.8495 ± 0.057 (ESS 3177) vs 57.9653 ± 0.046 (ESS 5106) |
-| tree/tip-dates | tree.height | variance | beastx | beast3 | PASS | 10.2038 ± 0.21 (ESS 5933) vs 10.7909 ± 0.25 (ESS 6296) |
-| tree/tip-dates | tree.treeLength | mean | beastx | beast3 | PASS | 246.273 ± 0.50 (ESS 1888) vs 247.065 ± 0.28 (ESS 6296) |
-| tree/yule | birthRate | mean | beastx | beast3 | PASS | 7.59716 ± 0.026 (ESS 7428) vs 7.65708 ± 0.023 (ESS 9070) |
-| tree/yule | birthRate | variance | beastx | beast3 | PASS | 4.88119 ± 0.099 (ESS 6614) vs 4.88289 ± 0.080 (ESS 8962) |
-| tree/yule | likelihood | mean | beastx | beast3 | PASS | -6437.41 ± 0.025 (ESS 8773) vs -6437.43 ± 0.025 (ESS 9047) |
-| tree/yule | prior | mean | beastx | beast3 | PASS | 7.94511 ± 0.0094 (ESS 6963) vs 7.94524 ± 0.0082 (ESS 8846) |
-| tree/yule | tree.height | mean | beastx | beast3 | PASS | 0.225895 ± 9.7e-05 (ESS 8630) vs 0.225876 ± 9.6e-05 (ESS 8977) |
-| tree/yule | tree.height | variance | beastx | beast3 | PASS | 8.17563e-05 ± 1.3e-06 (ESS 8221) vs 8.22609e-05 ± 1.2e-06 (ESS 9209) |
-| tree/yule | tree.treeLength | mean | beastx | beast3 | PASS | 1.44147 ± 0.00049 (ESS 8064) vs 1.44180 ± 0.00047 (ESS 8795) |
+| tree/birth-death | diversificationRate | mean | beastx | beast3 | PASS | 6.56275 ± 0.024 (ESS 7160) vs 6.58446 ± 0.022 (ESS 8917) |
+| tree/birth-death | diversificationRate | variance | beastx | beast3 | PASS | 4.29332 ± 0.088 (ESS 6455) vs 4.36064 ± 0.074 (ESS 9213) |
+| tree/birth-death | likelihood | mean | beastx | beast3 | PASS | -6437.36 ± 0.025 (ESS 8975) vs -6437.41 ± 0.025 (ESS 8904) |
+| tree/birth-death | tree.height | mean | beastx | beast3 | PASS | 0.225841 ± 0.00011 (ESS 7018) vs 0.225962 ± 9.7e-05 (ESS 8534) |
+| tree/birth-death | tree.height | variance | beastx | beast3 | PASS | 8.12654e-05 ± 1.2e-06 (ESS 9026) vs 8.08083e-05 ± 1.2e-06 (ESS 8794) |
+| tree/birth-death | tree.treeLength | mean | beastx | beast3 | PASS | 1.44038 ± 0.00047 (ESS 8397) vs 1.44167 ± 0.00045 (ESS 9092) |
+| tree/birth-death | turnover | mean | beastx | beast3 | PASS | 0.228100 ± 0.00099 (ESS 7934) vs 0.229163 ± 0.00096 (ESS 8710) |
+| tree/birth-death | turnover | variance | beastx | beast3 | PASS | 0.00779765 ± 0.00017 (ESS 8470) vs 0.00803508 ± 0.00017 (ESS 8003) |
+| tree/calibration | birthRate | mean | beastx | beast3 | PASS | 0.0295867 ± 0.00010 (ESS 7360) vs 0.0294096 ± 0.00010 (ESS 7817) |
+| tree/calibration | birthRate | variance | beastx | beast3 | PASS | 8.06435e-05 ± 1.7e-06 (ESS 7073) vs 7.86115e-05 ± 1.5e-06 (ESS 8923) |
+| tree/calibration | clockRate | mean | beastx | beast3 | PASS | 0.00383823 ± 4.3e-06 (ESS 8742) vs 0.00383987 ± 5.7e-06 (ESS 4907) |
+| tree/calibration | clockRate | variance | beastx | beast3 | PASS | 1.64174e-07 ± 1.9e-09 (ESS 9012) vs 1.58140e-07 ± 1.9e-09 (ESS 8921) |
+| tree/calibration | posterior | mean | beastx | beast3 | PASS | -6483.54 ± 0.029 (ESS 8474) vs -6483.54 ± 0.030 (ESS 7823) |
+| tree/calibration | tree.height | mean | beastx | beast3 | PASS | 59.4201 ± 0.061 (ESS 8985) vs 59.4164 ± 0.082 (ESS 4830) |
+| tree/calibration | tree.height | variance | beastx | beast3 | PASS | 33.0812 ± 0.32 (ESS 8591) vs 32.1501 ± 0.33 (ESS 8438) |
+| tree/calibration | tree.treeLength | mean | beastx | beast3 | PASS | 379.453 ± 0.40 (ESS 8846) vs 379.357 ± 0.55 (ESS 4721) |
+| tree/coalescent | likelihood | mean | beastx | beast3 | PASS | -6437.42 ± 0.026 (ESS 8763) vs -6437.45 ± 0.026 (ESS 8969) |
+| tree/coalescent | populationSize | mean | beastx | beast3 | PASS | 0.477353 ± 0.0017 (ESS 7489) vs 0.476497 ± 0.0016 (ESS 9131) |
+| tree/coalescent | populationSize | variance | beastx | beast3 | PASS | 0.0217593 ± 0.00057 (ESS 6598) vs 0.0225550 ± 0.00055 (ESS 8669) |
+| tree/coalescent | prior | mean | beastx | beast3 | PASS | -2.82321 ± 0.011 (ESS 7302) vs -2.82590 ± 0.010 (ESS 8100) |
+| tree/coalescent | tree.height | mean | beastx | beast3 | PASS | 0.226952 ± 9.9e-05 (ESS 8594) vs 0.226938 ± 9.6e-05 (ESS 9126) |
+| tree/coalescent | tree.height | variance | beastx | beast3 | PASS | 8.50868e-05 ± 1.3e-06 (ESS 9199) vs 8.41842e-05 ± 1.3e-06 (ESS 8628) |
+| tree/coalescent | tree.treeLength | mean | beastx | beast3 | PASS | 1.44223 ± 0.00047 (ESS 8788) vs 1.44256 ± 0.00046 (ESS 8945) |
+| tree/exponential-growth | growthRate | mean | beastx | beast3 | PASS | 11.4398 ± 0.067 (ESS 3845) vs 11.4781 ± 0.046 (ESS 8311) |
+| tree/exponential-growth | growthRate | variance | beastx | beast3 | PASS | 17.3482 ± 0.32 (ESS 6074) vs 17.3457 ± 0.27 (ESS 8746) |
+| tree/exponential-growth | likelihood | mean | beastx | beast3 | PASS | -6437.41 ± 0.027 (ESS 7990) vs -6437.36 ± 0.026 (ESS 8639) |
+| tree/exponential-growth | populationSize | mean | beastx | beast3 | PASS | 1.11496 ± 0.0098 (ESS 3280) vs 1.11990 ± 0.0061 (ESS 8546) |
+| tree/exponential-growth | populationSize | variance | beastx | beast3 | PASS | 0.314657 ± 0.014 (ESS 3928) vs 0.317157 ± 0.012 (ESS 9058) |
+| tree/exponential-growth | prior | mean | beastx | beast3 | PASS | -3.66417 ± 0.018 (ESS 4672) vs -3.65488 ± 0.013 (ESS 9038) |
+| tree/exponential-growth | tree.height | mean | beastx | beast3 | PASS | 0.226014 ± 9.7e-05 (ESS 8698) vs 0.226147 ± 9.6e-05 (ESS 8944) |
+| tree/exponential-growth | tree.height | variance | beastx | beast3 | PASS | 8.22161e-05 ± 1.3e-06 (ESS 8017) vs 8.22709e-05 ± 1.2e-06 (ESS 8718) |
+| tree/exponential-growth | tree.treeLength | mean | beastx | beast3 | PASS | 1.44036 ± 0.00046 (ESS 8956) vs 1.44097 ± 0.00045 (ESS 9105) |
+| tree/skyline | likelihood | mean | beastx | beast3 | PASS | -6437.41 ± 0.026 (ESS 8408) vs -6437.42 ± 0.028 (ESS 7509) |
+| tree/skyline | populationSizes.1 | mean | beastx | beast3 | PASS | 0.999424 ± 0.013 (ESS 1949) vs 1.00592 ± 0.0065 (ESS 9115) |
+| tree/skyline | populationSizes.1 | variance | beastx | beast3 | PASS | 0.337605 ± 0.029 (ESS 1590) vs 0.383976 ± 0.019 (ESS 9112) |
+| tree/skyline | populationSizes.2 | mean | beastx | beast3 | PASS | 0.490141 ± 0.0078 (ESS 1299) vs 0.488608 ± 0.0028 (ESS 8615) |
+| tree/skyline | populationSizes.2 | variance | beastx | beast3 | PASS | 0.0780562 ± 0.019 (ESS 1173) vs 0.0687231 ± 0.0037 (ESS 8805) |
+| tree/skyline | populationSizes.3 | mean | beastx | beast3 | PASS | 0.146393 ± 0.0029 (ESS 1448) vs 0.145266 ± 0.0011 (ESS 7688) |
+| tree/skyline | populationSizes.3 | variance | beastx | beast3 | PASS | 0.0120465 ± 0.0024 (ESS 1174) vs 0.00965482 ± 0.00047 (ESS 8734) |
+| tree/skyline | prior | mean | beastx | beast3 | PASS | 0.219652 ± 0.041 (ESS 2079) vs 0.206780 ± 0.020 (ESS 8582) |
+| tree/skyline | tree.height | mean | beastx | beast3 | PASS | 0.226277 ± 9.7e-05 (ESS 8388) vs 0.226341 ± 9.4e-05 (ESS 8677) |
+| tree/skyline | tree.height | variance | beastx | beast3 | PASS | 7.87762e-05 ± 1.2e-06 (ESS 9124) vs 7.62689e-05 ± 1.2e-06 (ESS 8796) |
+| tree/skyline | tree.treeLength | mean | beastx | beast3 | PASS | 1.43993 ± 0.00047 (ESS 8389) vs 1.43967 ± 0.00045 (ESS 9075) |
+| tree/tip-dates | clockRate | mean | beastx | beast3 | PASS | 0.00183380 ± 3.9e-06 (ESS 2555) vs 0.00184388 ± 2.4e-06 (ESS 6688) |
+| tree/tip-dates | clockRate | variance | beastx | beast3 | PASS | 3.89786e-08 ± 7.9e-10 (ESS 5094) vs 3.89260e-08 ± 6.2e-10 (ESS 8115) |
+| tree/tip-dates | likelihood | mean | beastx | beast3 | PASS | -2603.01 ± 0.043 (ESS 7379) vs -2603.03 ± 0.039 (ESS 8393) |
+| tree/tip-dates | populationSize | mean | beastx | beast3 | PASS | 26.5938 ± 0.12 (ESS 3764) vs 26.3731 ± 0.079 (ESS 8365) |
+| tree/tip-dates | populationSize | variance | beastx | beast3 | PASS | 52.2592 ± 1.6 (ESS 4834) vs 52.3356 ± 1.2 (ESS 8791) |
+| tree/tip-dates | prior | mean | beastx | beast3 | PASS | -88.4412 ± 0.069 (ESS 2325) vs -88.2873 ± 0.039 (ESS 7096) |
+| tree/tip-dates | tree.height | mean | beastx | beast3 | PASS | 58.0989 ± 0.059 (ESS 3148) vs 57.9783 ± 0.049 (ESS 4596) |
+| tree/tip-dates | tree.height | variance | beastx | beast3 | PASS | 10.9222 ± 0.26 (ESS 5132) vs 10.8287 ± 0.26 (ESS 5851) |
+| tree/tip-dates | tree.treeLength | mean | beastx | beast3 | PASS | 248.244 ± 0.49 (ESS 2188) vs 247.154 ± 0.29 (ESS 5855) |
+| tree/yule | birthRate | mean | beastx | beast3 | PASS | 7.61409 ± 0.027 (ESS 6738) vs 7.67037 ± 0.024 (ESS 9079) |
+| tree/yule | birthRate | variance | beastx | beast3 | PASS | 4.94137 ± 0.092 (ESS 7645) vs 5.14078 ± 0.098 (ESS 8189) |
+| tree/yule | likelihood | mean | beastx | beast3 | PASS | -6437.41 ± 0.025 (ESS 9003) vs -6437.41 ± 0.025 (ESS 9235) |
+| tree/yule | prior | mean | beastx | beast3 | PASS | 7.93649 ± 0.0087 (ESS 8116) vs 7.93330 ± 0.0087 (ESS 8875) |
+| tree/yule | tree.height | mean | beastx | beast3 | PASS | 0.225993 ± 9.7e-05 (ESS 8751) vs 0.225699 ± 9.6e-05 (ESS 8868) |
+| tree/yule | tree.height | variance | beastx | beast3 | PASS | 8.25923e-05 ± 1.3e-06 (ESS 9028) vs 8.25620e-05 ± 1.3e-06 (ESS 8887) |
+| tree/yule | tree.treeLength | mean | beastx | beast3 | PASS | 1.44217 ± 0.00047 (ESS 8888) vs 1.44119 ± 0.00046 (ESS 9008) |
