@@ -22,6 +22,7 @@ BEAST runtime v2.8.0 beta7
 | DiscreteGammaInv | fixed-tree/gamma | PASS |
 | DiscreteUniform | prior/discrete | PASS |
 | Exponential | prior/continuous, prior/hierarchical | PASS |
+| ExponentialMarkovChain | prior/exponential-markov-chain | PASS |
 | Gamma | prior/continuous, prior/hierarchical, prior/transformed, prior/vector | PASS |
 | Geometric | prior/discrete | PASS |
 | IID | prior/derived, prior/derived-integer-sum, prior/vector, tree/skyline | PASS |
@@ -52,7 +53,7 @@ BEAST runtime v2.8.0 beta7
 | jtt | fixed-tree/jtt | PASS |
 | k80 | fixed-tree/k80 | PASS |
 | lg | fixed-tree/lg | PASS |
-| log | prior/derived | PASS |
+| log | prior/derived, prior/exponential-markov-chain | PASS |
 | mrca | prior/birth-death, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
 | numSites | fixed-tree/gamma | PASS |
 | repeat | fixed-tree/f81, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky | PASS |
@@ -264,6 +265,15 @@ BEAST runtime v2.8.0 beta7
 | prior/discrete | xPoisson | mean | beastx | expected 3.5 | PASS | 3.50550 ± 0.020 (ESS 8867) |
 | prior/discrete | xPoisson | variance | beast3 | expected 3.5 | PASS | 3.42193 ± 0.055 (ESS 8572) |
 | prior/discrete | xPoisson | variance | beastx | expected 3.5 | PASS | 3.55960 ± 0.058 (ESS 8973) |
+| prior/exponential-markov-chain | logX1 | mean | beast3 | expected 0.11593151565841242 | PASS | 0.117860 ± 0.014 (ESS 8558) |
+| prior/exponential-markov-chain | logX1 | variance | beast3 | expected 1.6449340668482264 | PASS | 1.60126 ± 0.035 (ESS 8111) |
+| prior/exponential-markov-chain | logX2 | mean | beast3 | expected -0.46128414924312044 | PASS | -0.454240 ± 0.020 (ESS 8350) |
+| prior/exponential-markov-chain | logX2 | variance | beast3 | expected 3.289868133696453 | PASS | 3.22310 ± 0.064 (ESS 8258) |
+| prior/exponential-markov-chain | logX3 | mean | beast3 | expected -1.0384998141446533 | PASS | -1.04782 ± 0.025 (ESS 7886) |
+| prior/exponential-markov-chain | logX3 | variance | beast3 | expected 4.934802200544679 | PASS | 4.83722 ± 0.084 (ESS 8957) |
+| prior/exponential-markov-chain | x.1 | mean | beast3 | expected 2.0 | PASS | 1.99022 ± 0.021 (ESS 8596) |
+| prior/exponential-markov-chain | x.2 | mean | beast3 | expected 2.0 | PASS | 1.96224 ± 0.038 (ESS 8134) |
+| prior/exponential-markov-chain | x.3 | mean | beast3 | expected 2.0 | PASS | 1.92349 ± 0.057 (ESS 8764) |
 | prior/hierarchical | xBernoulli | mean | beast3 | expected 0.4 | PASS | 0.400067 ± 0.0051 (ESS 9143) |
 | prior/hierarchical | xBernoulli | mean | beastx | expected 0.4 | PASS | 0.402178 ± 0.0052 (ESS 8947) |
 | prior/hierarchical | xBernoulli | variance | beast3 | expected 0.24 | PASS | 0.240013 ± 0.0010 (ESS 9143) |
