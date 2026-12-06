@@ -1,0 +1,18 @@
+// The tree/coalescent model on serially sampled RSV-A sequences: the tips are dated, so the
+// clock rate is sampled and branch lengths are in years.
+Alignment data = fromNexus(file="data/rsv2-dated.nex", date=parse(regex=".*s(\d+)$"))
+Taxa taxa = taxa(alignment=data)
+
+Rate clockRate ~ LogNormal(logMean=-6.0, logSd=1.0)
+PositiveReal populationSize ~ LogNormal(logMean=3.0, logSd=1.5)
+Tree tree ~ Coalescent(populationSize=populationSize, taxa=taxa)
+
+Vector<Rate> branchRates ~ StrictClock(clockRate=clockRate, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=jc69(), branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 1,000 give 10,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "tip-dates"
+}
