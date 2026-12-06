@@ -1,6 +1,6 @@
 # Validation report
 
-Generated on 2026-12-06 with:
+Generated on 2026-12-07 with:
 
 ```text
 PhyloSpec BEAST 3 integration 0.0.1-SNAPSHOT
@@ -36,7 +36,7 @@ BEAST runtime v2.8.0 beta7
 | StrictClock | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/k80, fixed-tree/lg, fixed-tree/partitions, fixed-tree/wag, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
-| Yule | prior/yule, prior/yule-root-age, tree/calibration, tree/yule | PASS |
+| Yule | prior/clade-calibration, prior/yule, prior/yule-root-age, tree/calibration, tree/yule | PASS |
 | age | prior/tip-ages | PASS |
 | constantPopulationFunction | prior/coalescent-function | PASS |
 | exp | prior/derived | PASS |
@@ -53,16 +53,16 @@ BEAST runtime v2.8.0 beta7
 | k80 | fixed-tree/k80 | PASS |
 | lg | fixed-tree/lg | PASS |
 | log | prior/derived | PASS |
-| mrca | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
+| mrca | prior/birth-death, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
 | numSites | fixed-tree/gamma | PASS |
 | repeat | fixed-tree/f81, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky | PASS |
-| rootAge | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, tree/calibration | PASS |
+| rootAge | prior/birth-death, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, tree/calibration | PASS |
 | sqrt | prior/derived | PASS |
 | subset | fixed-tree/partitions | PASS |
 | sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
 | sum(Vector<Real>) | prior/derived | PASS |
 | taxa | prior/tip-ages, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
-| taxon | prior/birth-death, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
+| taxon | prior/birth-death, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age | PASS |
 | wag | fixed-tree/wag | PASS |
 
 ## Checks
@@ -166,6 +166,10 @@ BEAST runtime v2.8.0 beta7
 | prior/birth-death | ratesRoot | mean | beastx | expected 1.363473027132711 | PASS | 1.36797 ± 0.0055 (ESS 8797) |
 | prior/birth-death | ratesRoot | variance | beast3 | expected 0.2633394514808389 | PASS | 0.255836 ± 0.0053 (ESS 8303) |
 | prior/birth-death | ratesRoot | variance | beastx | expected 0.2633394514808389 | PASS | 0.269640 ± 0.0053 (ESS 8995) |
+| prior/clade-calibration | aeHeight | mean | beastx | expected 0.9654402265545567 | PASS | 0.966015 ± 0.0012 (ESS 8601) |
+| prior/clade-calibration | aeHeight | variance | beastx | expected 0.012430875036597011 | PASS | 0.0126087 ± 0.00013 (ESS 9079) |
+| prior/clade-calibration | rootHeight | mean | beastx | expected 1.032783262755338 | PASS | 1.03531 ± 0.0022 (ESS 8618) |
+| prior/clade-calibration | rootHeight | variance | beastx | expected 0.04055285529610564 | PASS | 0.0404571 ± 0.0013 (ESS 8862) |
 | prior/coalescent-function | constantAb | mean | beast3 | expected 1.5 | PASS | 1.50583 ± 0.017 (ESS 7668) |
 | prior/coalescent-function | constantAb | mean | beastx | expected 1.5 | PASS | 1.48664 ± 0.015 (ESS 9013) |
 | prior/coalescent-function | constantAb | variance | beast3 | expected 2.25 | PASS | 2.17619 ± 0.058 (ESS 8881) |

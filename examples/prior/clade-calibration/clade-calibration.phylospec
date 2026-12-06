@@ -1,0 +1,18 @@
+// A Yule tree on 8 taxa sampled without data, with the age of the common ancestor of a and e
+// calibrated to [0.8, 1.2]. The calibration multiplies the Yule density by a Uniform(0.8, 1.2)
+// density of that age, so the age follows its Yule distribution truncated to [0.8, 1.2], and
+// the root age shifts with it. Both are compared with their exact moments.
+Taxa taxa = [taxon(name="a"), taxon(name="b"), taxon(name="c"), taxon(name="d"), taxon(name="e"), taxon(name="f"), taxon(name="g"), taxon(name="h")]
+Tree tree ~ Yule(birthRate=2.0, taxa=taxa)
+
+NonNegativeReal aeHeight = mrca(clade=["a", "e"], tree=tree) observed between [0.8, 1.2]
+NonNegativeReal rootHeight = rootAge(tree=tree)
+
+// BEAST 3 has no clade calibration, so only BEAST X runs this script.
+// 10,000,000 steps logged every 1,000 give 10,001 samples per value.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "clade-calibration"
+    Logger ageLogger = fileLogger(logEvery=1000, file="ages.log", parameters=[aeHeight, rootHeight])
+}

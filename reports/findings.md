@@ -338,9 +338,19 @@ calibration not above the oldest tip is reported when the XML is written. The sa
 the value of `Age root = rootAge(tree) observed between [...]` follow the tree, as it does in
 BEAST 3; before, it was a copy of the starting root age.
 
-**Still open.** BEAST X's clade calibrations, `mrca(...) observed between [...]`, have the same
-starting-tree problem. They are not fixed: nested clade intervals need ordering, and BEAST 3 has
-no clade calibration to compare with.
+**Clade calibrations.** BEAST X's clade calibrations, `mrca(...) observed between [...]`, had the
+same problem, and two more: a second calibrated clade stopped the XML from loading ("Object with
+Id=mrcaAge_taxa already exists"), and a calibrated age could not be logged by its name. All three
+are fixed in [PhyloSpec #175](https://github.com/CODEPhylo/phylospec/pull/175): the starting tree
+makes every calibrated clade monophyletic and places its ancestor in the middle of what its own
+calibration, its calibrated ancestors and its calibrated subclades allow, as BEAST 3's random
+starting tree does for its calibrations. Clades that share some tips but not all, or calibrations
+that cannot all hold, are reported when the XML is written. `prior/clade-calibration` checks it
+on 2026-12-07 (PhyloSpec `main` @ `6d8316eb`), with a calibrated clade whose tips are on either
+side of the root of the default starting tree.
+
+**Still open.** PhyloSpec's BEAST 3 integration has no clade calibration, so this example runs on
+BEAST X only.
 
 ## BEAST 3 counts a calibration in the likelihood, BEAST X in the prior
 
