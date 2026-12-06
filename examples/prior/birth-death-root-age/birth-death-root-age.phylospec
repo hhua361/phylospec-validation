@@ -1,0 +1,32 @@
+// Two birth-death trees on 8 taxa conditioned on their root age, one for each form of BirthDeath,
+// sampled without data: one root fixed at 3 and one root age sampled from a LogNormal. The
+// sampled root age and the ages of two clades in each tree are compared with their exact moments.
+Taxa taxa = [taxon(name="a"), taxon(name="b"), taxon(name="c"), taxon(name="d"), taxon(name="e"), taxon(name="f"), taxon(name="g"), taxon(name="h")]
+
+// Birth rate 2 and death rate 1.5, root fixed at 3.
+Tree ratesTree ~ BirthDeath(birthRate=2.0, deathRate=1.5, rootAge=3.0, taxa=taxa)
+
+// The same rates as diversification rate 0.5 and turnover 0.75, root age sampled.
+PositiveReal crownAge ~ LogNormal(logMean=1.0, logSd=0.3)
+Tree diversificationTree ~ BirthDeath(diversificationRate=0.5, turnover=0.75, rootAge=crownAge, taxa=taxa)
+
+NonNegativeReal ratesAb = mrca(clade=["a", "b"], tree=ratesTree)
+NonNegativeReal ratesAbcd = mrca(clade=["a", "b", "c", "d"], tree=ratesTree)
+NonNegativeReal diversificationRoot = rootAge(tree=diversificationTree)
+NonNegativeReal diversificationAb = mrca(clade=["a", "b"], tree=diversificationTree)
+NonNegativeReal diversificationAbcd = mrca(clade=["a", "b", "c", "d"], tree=diversificationTree)
+
+// One logger per value: BEAST 3 logs values of different functions only separately, never
+// together with sampled variables, and names every clade age mrca, so one value per file keeps
+// them apart. 10,000,000 steps logged every 1,000 give 10,001 samples per value.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 1000
+    String outputPrefix = "birth-death-root-age"
+    Logger crownLogger = fileLogger(logEvery=1000, file="crown.log", parameters=[crownAge])
+    Logger ratesAbLogger = fileLogger(logEvery=1000, file="rates-ab.log", parameters=[ratesAb])
+    Logger ratesAbcdLogger = fileLogger(logEvery=1000, file="rates-abcd.log", parameters=[ratesAbcd])
+    Logger diversificationRootLogger = fileLogger(logEvery=1000, file="diversification-root.log", parameters=[diversificationRoot])
+    Logger diversificationAbLogger = fileLogger(logEvery=1000, file="diversification-ab.log", parameters=[diversificationAb])
+    Logger diversificationAbcdLogger = fileLogger(logEvery=1000, file="diversification-abcd.log", parameters=[diversificationAbcd])
+}
