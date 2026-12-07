@@ -1,0 +1,21 @@
+// fixed-tree/lg with given amino-acid frequencies: the LG exchangeabilities with the frequencies
+// counted in the alignment (LG+F), in the order A C D E F G H I K L M N P Q R S T V W Y.
+// A strict clock is sampled.
+Alignment data = fromNexus("data/protein.nex")
+
+// Ultrametric tree with root height 1.0.
+Tree tree = fromNewick(newickString="((((((Cow:0.2,Whale:0.2):0.1,Seal:0.3):0.1,((Mouse:0.15,Rat:0.15):0.2,Human:0.35):0.05):0.2,Chicken:0.6):0.15,Frog:0.75):0.25,(Carp:0.4,Loach:0.4):0.6);")
+
+// Amino-acid counts in the alignment divided by 2,288 and rounded to 4 decimals (they sum to 1).
+Simplex aaFrequencies = [0.0524, 0.0105, 0.0498, 0.0612, 0.0337, 0.0376, 0.0341, 0.08, 0.0205, 0.139, 0.0608, 0.0284, 0.0599, 0.0293, 0.0258, 0.0782, 0.0717, 0.0651, 0.0214, 0.0406]
+
+PositiveReal clockRate ~ LogNormal(logMean=-1.0, logSd=1.0)
+Vector<Rate> branchRates ~ StrictClock(clockRate=clockRate, tree=tree)
+Alignment alignment ~ PhyloCTMC(tree=tree, qMatrix=lg(baseFrequencies=aaFrequencies), branchRates=branchRates) observed as data
+
+// 10,000,000 steps logged every 100 give 100,001 samples.
+mcmc {
+    Integer chainLength = 10000000
+    Integer defaultLogEvery = 100
+    String outputPrefix = "lg-frequencies"
+}

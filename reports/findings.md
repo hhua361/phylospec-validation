@@ -388,7 +388,7 @@ the number of combinations grows exponentially with the length. BEAST 3's `ListV
 had the same problem and was fixed in `c5f7ca40` by grouping the element tiles by type before
 combining them; the BEAST X integration was not changed.
 
-**Fix.** [PhyloSpec #176](https://github.com/CODEPhylo/phylospec/pull/176): BEAST X's
+**Fix.** [PhyloSpec #176](https://github.com/CODEPhylo/phylospec/pull/176) (`main` @ `4c7b3b45`): BEAST X's
 `ListVectorTile` groups the tiles of each element by type, keeps the types every element has,
 and combines the tiles within each type only. It builds the same vector tiles as before. With
 the CLI built from it, both engines check the 20-element literal in about 12 seconds, spent in
