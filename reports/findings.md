@@ -370,3 +370,28 @@ column as the data likelihood would differ.
 
 **Open.** Which column a calibration belongs in. In PhyloSpec it is written `observed`, as data
 are, which suggests the likelihood; BEAUti puts calibrations in the prior.
+
+## BEAST X: the type check of a long vector literal does not finish
+
+Found while writing `fixed-tree/wag-frequencies` on 2026-12-07 (PhyloSpec `main` @ `6d8316eb`).
+
+**Symptom.** `phylospec check --engine beastx` of the one-line script
+`Simplex f = [0.0625, ..., 0.0625]` takes 2 seconds with 10 elements, 9 with 11, 48 with 12, and
+does not finish within a minute with 13 or more; `Vector<Real>` behaves the same. The 20
+amino-acid frequencies of `fixed-tree/wag-frequencies` cannot be written as a literal. BEAST 3
+checks the same scripts in under a second.
+
+**Cause.** BEAST X's `ListVectorTile` visited every combination of the possible tiles of the
+elements and kept only those whose elements all have the same type. A number literal has
+several tiles of different types (`Double`, and real scalar parameters of several domains), so
+the number of combinations grows exponentially with the length. BEAST 3's `ListVectorTile`
+had the same problem and was fixed in `c5f7ca40` by grouping the element tiles by type before
+combining them; the BEAST X integration was not changed.
+
+**Fix.** PhyloSpec branch `haoyuan/beastx-list-vector-tiling` (PR pending): BEAST X's
+`ListVectorTile` groups the tiles of each element by type, keeps the types every element has,
+and combines the tiles within each type only. It builds the same vector tiles as before. With
+the CLI built from it, both engines check the 20-element literal in about 12 seconds, spent in
+the core type resolution (`TypeUtils.getLowestCoverTypeSet`) that both share. That part still grows
+quickly with the number of distinct values (0.5, 1.0, 2.8 and 11.7 seconds for 14, 16, 18 and 20
+distinct values) and is left open; with all elements equal it takes under a second. `fixed-tree/wag-frequencies` and `fixed-tree/jtt-frequencies` run with it.
