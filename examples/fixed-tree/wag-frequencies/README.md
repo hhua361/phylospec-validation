@@ -51,7 +51,7 @@ Both are far outside the suite's tolerance of 4 standard errors.
 ## Requirement
 
 The frequencies are a 20-element vector literal. Before
-the change on PhyloSpec branch `haoyuan/beastx-list-vector-tiling`, BEAST X's type check tried every
+[PhyloSpec #176](https://github.com/CODEPhylo/phylospec/pull/176), BEAST X's type check tried every
 combination of the element tiles and did not finish (see `reports/findings.md`).
 
 ## Mixing
