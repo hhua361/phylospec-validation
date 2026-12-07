@@ -41,9 +41,9 @@ Checks made while writing this example, on a 1,000,000-step trial of this script
   rejected with "This BEAST binding requires fixed positive integer weights". `rReal` therefore
   uses whole-number real weights.
 - **Fixed weights and mean.** Both must be fixed values.
-- **Indexed weights not covered.** Weights given as indexed integers, `L[i] = numSites(codon[i])`
-  as in the RSV2 tutorial, go through a separate tile variant (`WeightedDirichletTile.IntegerScalars`),
-  which this example does not cover.
+- **Indexed weights.** Weights given as indexed integers, `L[i] = numSites(codon[i])` as in the
+  RSV2 tutorial, go through a separate tile variant (`WeightedDirichletTile.IntegerScalars`).
+  `prior/weighted-dirichlet-site-counts` covers it.
 
 **BEAST 3 only.** BEAST X has no `WeightedDirichlet` tile, so `phylospec check --engine beastx`
 rejects this script with "Unsupported operation". Add `beastx` to `engines` when it has one.

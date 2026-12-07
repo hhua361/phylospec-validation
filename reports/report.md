@@ -38,7 +38,7 @@ BEAST runtime v2.8.0 beta7
 | StrictClock | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gamma-invariant, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/jtt-frequencies, fixed-tree/k80, fixed-tree/lg, fixed-tree/lg-frequencies, fixed-tree/partitions, fixed-tree/wag, fixed-tree/wag-frequencies, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
 | Truncated | prior/transformed | PASS |
 | Uniform | prior/continuous, prior/hierarchical | PASS |
-| WeightedDirichlet | prior/weighted-dirichlet | PASS |
+| WeightedDirichlet | prior/weighted-dirichlet, prior/weighted-dirichlet-site-counts | PASS |
 | Yule | prior/clade-calibration, prior/yule, prior/yule-root-age, prior/yule-sampled-root-age, tree/calibration, tree/yule | PASS |
 | age | prior/tip-ages | PASS |
 | constantPopulationFunction | prior/coalescent-function | PASS |
@@ -47,7 +47,7 @@ BEAST runtime v2.8.0 beta7
 | f81 | fixed-tree/f81 | PASS |
 | fromFasta | fixed-tree/k80, prior/tip-ages | PASS |
 | fromNewick | fixed-tree/gamma, fixed-tree/gamma-invariant, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/jtt-frequencies, fixed-tree/k80, fixed-tree/lg, fixed-tree/lg-frequencies, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, fixed-tree/wag-frequencies | PASS |
-| fromNexus | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gamma-invariant, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/jtt-frequencies, fixed-tree/lg, fixed-tree/lg-frequencies, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, fixed-tree/wag-frequencies, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
+| fromNexus | fixed-tree/f81, fixed-tree/gamma, fixed-tree/gamma-invariant, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky, fixed-tree/jc69, fixed-tree/jtt, fixed-tree/jtt-frequencies, fixed-tree/lg, fixed-tree/lg-frequencies, fixed-tree/partitions, fixed-tree/relaxed-clock, fixed-tree/wag, fixed-tree/wag-frequencies, prior/weighted-dirichlet-site-counts, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
 | fromTree | fixed-tree/f81 | PASS |
 | gtr | fixed-tree/gtr, fixed-tree/gtr-relative-rates | PASS |
 | hky | fixed-tree/hky | PASS |
@@ -57,11 +57,11 @@ BEAST runtime v2.8.0 beta7
 | lg | fixed-tree/lg, fixed-tree/lg-frequencies | PASS |
 | log | prior/derived, prior/exponential-markov-chain, prior/log-base | PASS |
 | mrca | prior/birth-death, prior/birth-death-root-age, prior/birth-death-sampling, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age, prior/yule-sampled-root-age | PASS |
-| numSites | fixed-tree/gamma, fixed-tree/gamma-invariant | PASS |
+| numSites | fixed-tree/gamma, fixed-tree/gamma-invariant, prior/weighted-dirichlet-site-counts | PASS |
 | repeat | fixed-tree/f81, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky | PASS |
 | rootAge | prior/birth-death, prior/birth-death-root-age, prior/birth-death-sampling, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-sampled-root-age, tree/calibration | PASS |
 | sqrt | prior/derived | PASS |
-| subset | fixed-tree/partitions | PASS |
+| subset | fixed-tree/partitions, prior/weighted-dirichlet-site-counts | PASS |
 | sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
 | sum(Vector<Real>) | prior/derived | PASS |
 | taxa | prior/tip-ages, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
@@ -504,6 +504,12 @@ BEAST runtime v2.8.0 beta7
 | prior/vector | xPoisson.3 | mean | beastx | expected 2.5 | PASS | 2.47717 ± 0.017 (ESS 8971) |
 | prior/vector | xPoisson.3 | variance | beast3 | expected 2.5 | PASS | 2.47153 ± 0.041 (ESS 9186) |
 | prior/vector | xPoisson.3 | variance | beastx | expected 2.5 | PASS | 2.48056 ± 0.044 (ESS 8134) |
+| prior/weighted-dirichlet-site-counts | r.1 | mean | beast3 | expected 2.993333333333333 | PASS | 2.99937 ± 0.0054 (ESS 88551) |
+| prior/weighted-dirichlet-site-counts | r.1 | variance | beast3 | expected 2.5600126984126983 | PASS | 2.57014 ± 0.011 (ESS 90054) |
+| prior/weighted-dirichlet-site-counts | r.2 | mean | beast3 | expected 2.245 | PASS | 2.24336 ± 0.0028 (ESS 88902) |
+| prior/weighted-dirichlet-site-counts | r.2 | variance | beast3 | expected 0.7200035714285714 | PASS | 0.718527 ± 0.0028 (ESS 89002) |
+| prior/weighted-dirichlet-site-counts | r.3 | mean | beast3 | expected 0.25027870680044595 | PASS | 0.249818 ± 0.00070 (ESS 90592) |
+| prior/weighted-dirichlet-site-counts | r.3 | variance | beast3 | expected 0.04474245076978827 | PASS | 0.0447419 ± 0.00026 (ESS 90833) |
 | prior/weighted-dirichlet | rInt.1 | mean | beast3 | expected 1.28 | PASS | 1.28370 ± 0.0067 (ESS 9097) |
 | prior/weighted-dirichlet | rInt.1 | variance | beast3 | expected 0.4096 | PASS | 0.402851 ± 0.0048 (ESS 9393) |
 | prior/weighted-dirichlet | rInt.2 | mean | beast3 | expected 6.4 | PASS | 6.37530 ± 0.033 (ESS 9111) |
