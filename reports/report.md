@@ -12,9 +12,9 @@ BEAST runtime v2.8.0 beta7
 | Generator | Examples | Status |
 | --- | --- | --- |
 | Bernoulli | prior/discrete, prior/hierarchical | PASS |
-| Beta | prior/continuous, prior/hierarchical, prior/vector | PASS |
+| Beta | prior/birth-death-sampling, prior/continuous, prior/hierarchical, prior/vector | PASS |
 | Binomial | prior/discrete, prior/hierarchical | PASS |
-| BirthDeath | prior/birth-death, prior/birth-death-root-age, tree/birth-death | PASS |
+| BirthDeath | prior/birth-death, prior/birth-death-root-age, prior/birth-death-sampling, tree/birth-death | PASS |
 | Categorical | prior/discrete | PASS |
 | Cauchy | prior/transformed | PASS |
 | Coalescent | prior/coalescent, prior/coalescent-function, prior/tip-ages, tree/coalescent, tree/exponential-growth, tree/tip-dates | PASS |
@@ -26,7 +26,7 @@ BEAST runtime v2.8.0 beta7
 | Gamma | prior/continuous, prior/hierarchical, prior/transformed, prior/vector | PASS |
 | Geometric | prior/discrete | PASS |
 | IID | prior/derived, prior/derived-integer-sum, prior/vector, tree/skyline | PASS |
-| LogNormal | prior/birth-death-root-age, prior/log-base, prior/yule-sampled-root-age | PASS |
+| LogNormal | prior/birth-death-root-age, prior/birth-death-sampling, prior/log-base, prior/yule-sampled-root-age | PASS |
 | LogNormal(logMean) | prior/continuous, prior/hierarchical | PASS |
 | LogNormal(mean) | fixed-tree/relaxed-clock, prior/continuous | PASS |
 | Normal | prior/continuous, prior/hierarchical, prior/transformed, prior/vector | PASS |
@@ -56,16 +56,16 @@ BEAST runtime v2.8.0 beta7
 | k80 | fixed-tree/k80 | PASS |
 | lg | fixed-tree/lg, fixed-tree/lg-frequencies | PASS |
 | log | prior/derived, prior/exponential-markov-chain, prior/log-base | PASS |
-| mrca | prior/birth-death, prior/birth-death-root-age, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age, prior/yule-sampled-root-age | PASS |
+| mrca | prior/birth-death, prior/birth-death-root-age, prior/birth-death-sampling, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age, prior/yule-sampled-root-age | PASS |
 | numSites | fixed-tree/gamma | PASS |
 | repeat | fixed-tree/f81, fixed-tree/gtr, fixed-tree/gtr-relative-rates, fixed-tree/hky | PASS |
-| rootAge | prior/birth-death, prior/birth-death-root-age, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-sampled-root-age, tree/calibration | PASS |
+| rootAge | prior/birth-death, prior/birth-death-root-age, prior/birth-death-sampling, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-sampled-root-age, tree/calibration | PASS |
 | sqrt | prior/derived | PASS |
 | subset | fixed-tree/partitions | PASS |
 | sum(Vector<Integer>) | prior/derived-integer-sum | PASS |
 | sum(Vector<Real>) | prior/derived | PASS |
 | taxa | prior/tip-ages, tree/birth-death, tree/calibration, tree/coalescent, tree/exponential-growth, tree/skyline, tree/tip-dates, tree/yule | PASS |
-| taxon | prior/birth-death, prior/birth-death-root-age, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age, prior/yule-sampled-root-age | PASS |
+| taxon | prior/birth-death, prior/birth-death-root-age, prior/birth-death-sampling, prior/clade-calibration, prior/coalescent, prior/coalescent-function, prior/skyline, prior/skyline-classic, prior/yule, prior/yule-root-age, prior/yule-sampled-root-age | PASS |
 | wag | fixed-tree/wag, fixed-tree/wag-frequencies | PASS |
 
 ## Checks
@@ -192,6 +192,30 @@ BEAST runtime v2.8.0 beta7
 | prior/birth-death-root-age | ratesAbcd | mean | beastx | expected 2.646302508598815 | PASS | 2.63948 ± 0.0080 (ESS 8713) |
 | prior/birth-death-root-age | ratesAbcd | variance | beast3 | expected 0.546693390027384 | PASS | 0.543823 ± 0.011 (ESS 9329) |
 | prior/birth-death-root-age | ratesAbcd | variance | beastx | expected 0.546693390027384 | PASS | 0.555842 ± 0.012 (ESS 8523) |
+| prior/birth-death-sampling | diversificationAb | mean | beast3 | expected 1.6193790239687407 | PASS | 1.60572 ± 0.011 (ESS 9244) |
+| prior/birth-death-sampling | diversificationAb | mean | beastx | expected 1.6193790239687407 | PASS | 1.62675 ± 0.014 (ESS 6284) |
+| prior/birth-death-sampling | diversificationAb | variance | beast3 | expected 1.1659952160481173 | PASS | 1.16759 ± 0.029 (ESS 9212) |
+| prior/birth-death-sampling | diversificationAb | variance | beastx | expected 1.1659952160481173 | PASS | 1.15345 ± 0.027 (ESS 8432) |
+| prior/birth-death-sampling | diversificationRoot | mean | beast3 | expected 2.232084565079227 | PASS | 2.23422 ± 0.011 (ESS 9194) |
+| prior/birth-death-sampling | diversificationRoot | mean | beastx | expected 2.232084565079227 | PASS | 2.24849 ± 0.015 (ESS 5311) |
+| prior/birth-death-sampling | diversificationRoot | variance | beast3 | expected 1.1966919100373534 | PASS | 1.20073 ± 0.031 (ESS 9138) |
+| prior/birth-death-sampling | diversificationRoot | variance | beastx | expected 1.1966919100373534 | PASS | 1.20101 ± 0.030 (ESS 7501) |
+| prior/birth-death-sampling | netRate | mean | beast3 | expected 1.046027859908717 | PASS | 1.05077 ± 0.0034 (ESS 8969) |
+| prior/birth-death-sampling | netRate | mean | beastx | expected 1.046027859908717 | PASS | 1.03859 ± 0.0052 (ESS 3749) |
+| prior/birth-death-sampling | netRate | variance | beast3 | expected 0.10304307941659988 | PASS | 0.105425 ± 0.0023 (ESS 8979) |
+| prior/birth-death-sampling | netRate | variance | beastx | expected 0.10304307941659988 | PASS | 0.100664 ± 0.0027 (ESS 4451) |
+| prior/birth-death-sampling | ratesAb | mean | beast3 | expected 1.0654540825667522 | PASS | 1.05788 ± 0.0070 (ESS 8915) |
+| prior/birth-death-sampling | ratesAb | mean | beastx | expected 1.0654540825667522 | PASS | 1.06256 ± 0.0086 (ESS 5845) |
+| prior/birth-death-sampling | ratesAb | variance | beast3 | expected 0.43896517349388997 | PASS | 0.434324 ± 0.0077 (ESS 8985) |
+| prior/birth-death-sampling | ratesAb | variance | beastx | expected 0.43896517349388997 | PASS | 0.435287 ± 0.0093 (ESS 6452) |
+| prior/birth-death-sampling | ratesRoot | mean | beast3 | expected 1.45428922288522 | PASS | 1.45962 ± 0.0066 (ESS 9061) |
+| prior/birth-death-sampling | ratesRoot | mean | beastx | expected 1.45428922288522 | PASS | 1.46431 ± 0.0088 (ESS 5207) |
+| prior/birth-death-sampling | ratesRoot | variance | beast3 | expected 0.39218676235906313 | PASS | 0.389026 ± 0.0073 (ESS 8744) |
+| prior/birth-death-sampling | ratesRoot | variance | beastx | expected 0.39218676235906313 | PASS | 0.400985 ± 0.0093 (ESS 5978) |
+| prior/birth-death-sampling | rho | mean | beast3 | expected 0.5 | PASS | 0.499855 ± 0.0024 (ESS 8485) |
+| prior/birth-death-sampling | rho | mean | beastx | expected 0.5 | PASS | 0.499370 ± 0.0037 (ESS 3753) |
+| prior/birth-death-sampling | rho | variance | beast3 | expected 0.05 | PASS | 0.0503555 ± 0.00058 (ESS 8720) |
+| prior/birth-death-sampling | rho | variance | beastx | expected 0.05 | PASS | 0.0501746 ± 0.00084 (ESS 4079) |
 | prior/birth-death | diversificationAb | mean | beast3 | expected 0.8233795091110382 | PASS | 0.822455 ± 0.0067 (ESS 8652) |
 | prior/birth-death | diversificationAb | mean | beastx | expected 0.8233795091110382 | PASS | 0.829070 ± 0.0066 (ESS 9027) |
 | prior/birth-death | diversificationAb | variance | beast3 | expected 0.3822640626979159 | PASS | 0.387637 ± 0.0095 (ESS 8603) |
