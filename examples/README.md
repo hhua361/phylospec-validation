@@ -9,6 +9,42 @@ Its name is the path below `examples/`, such as `prior/normal`.
 | `baseline/` | A simple model with data, changing one generator at a time | The other engine |
 | `composite/` | Realistic combinations of generators | The other engine |
 
+## When to add an example
+
+The suite follows the plan table, which has one row per generator overload, not a list of
+examples. A row is complete when:
+
+1. Every engine that supports the overload on PhyloSpec `main` passes at least one example that
+   uses it. An engine without a tile for it gets no example; the row's notes name the missing
+   tile.
+2. Fixed and sampled arguments have separate examples only when an engine handles them through a
+   different tile or operator.
+3. The checks tell plausible errors apart: the README lists errors such as swapped weights or a
+   missing term, and each one moves a checked moment beyond 4 standard errors.
+
+Add an example only for:
+
+- a generator new on `main`;
+- a new code path for a supported overload, such as a new tile variant;
+- a fix that changes how an engine samples, when no existing check would catch the old
+  behaviour. If an example already covers the generator, add a check to it instead.
+
+Do not add one for a generator that is out of scope, for a tile that is not finished, or for a
+refactor.
+
+When an engine gains a tile for a generator that already has an example, add the engine to that
+example's `engines`, run it, and update the row. The expected values do not depend on the engine,
+so nothing else changes.
+
+Each question is checked in one place:
+
+| What | Where |
+| --- | --- |
+| A tile's arguments, XML and error messages | Unit tests of the engine's integration |
+| Build-time values, such as parsing, accessors and `linspace` | Unit tests |
+| Type resolution and its performance | Unit tests of the core |
+| The distribution the MCMC samples | This suite |
+
 ## An example directory
 
 ```text
