@@ -1,6 +1,6 @@
 # Validation report
 
-Generated on 2026-12-07 with:
+Generated on 2026-12-08 with:
 
 ```text
 PhyloSpec BEAST 3 integration 0.0.1-SNAPSHOT
@@ -293,8 +293,10 @@ BEAST runtime v2.8.0 beta7
 | prior/continuous | xUniform | mean | beastx | expected 1.0 | PASS | 1.00540 ± 0.012 (ESS 8643) |
 | prior/continuous | xUniform | variance | beast3 | expected 1.3333333333333333 | PASS | 1.34094 ± 0.013 (ESS 8824) |
 | prior/continuous | xUniform | variance | beastx | expected 1.3333333333333333 | PASS | 1.34172 ± 0.012 (ESS 9151) |
-| prior/derived-integer-sum | sumC | mean | beast3 | expected 6.0 | PASS | 6.01722 ± 0.026 (ESS 8966) |
-| prior/derived-integer-sum | sumC | variance | beast3 | expected 6.0 | PASS | 6.02870 ± 0.098 (ESS 8849) |
+| prior/derived-integer-sum | sumC | mean | beast3 | expected 6.0 | PASS | 6.02777 ± 0.027 (ESS 8384) |
+| prior/derived-integer-sum | sumC | mean | beastx | expected 6.0 | PASS | 6.01033 ± 0.026 (ESS 8675) |
+| prior/derived-integer-sum | sumC | variance | beast3 | expected 6.0 | PASS | 6.16410 ± 0.10 (ESS 7974) |
+| prior/derived-integer-sum | sumC | variance | beastx | expected 6.0 | PASS | 6.02667 ± 0.095 (ESS 8294) |
 | prior/derived | expZ | mean | beast3 | expected 1.7860384307500734 | PASS | 1.77521 ± 0.0083 (ESS 7972) |
 | prior/derived | expZ | mean | beastx | expected 1.7860384307500734 | PASS | 1.79556 ± 0.0082 (ESS 8609) |
 | prior/derived | expZ | variance | beast3 | expected 0.5534881011446781 | PASS | 0.543919 ± 0.014 (ESS 8375) |

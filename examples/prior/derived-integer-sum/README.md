@@ -9,12 +9,11 @@ Poisson(1.5) draws is Poisson(6), so the logged `sumC` must have mean 6 and vari
 
 The script's `fileLogger` writes `output/integer-sum.log`, which the manifest names with `log =`.
 BEAST 3 logs `sumC` in a column named `sum`, after its function, so the manifest maps it with
-`column.beast3.sumC = sum`.
+`column.beast3.sumC = sum`. BEAST X logs it as `sumC`.
 
-**BEAST 3 only.** BEAST X's `sum` of an integer vector (`SumIntVectorTile`) accepts only a fixed
-vector and computes the sum once, so `phylospec check --engine beastx` rejects this script with
-"Unsupported operation". It is kept apart from [`prior/derived`](../derived) so that that example
-still runs on both engines; add `beastx` to `engines` here when BEAST X supports it.
+BEAST X has summed a sampled integer vector since PhyloSpec #180; before that it accepted only a
+fixed vector. The example is kept apart from [`prior/derived`](../derived), which ran on both
+engines before then.
 
 What a failure would point to:
 

@@ -18,7 +18,7 @@ their columns are read together.
 One logger per value is needed for BEAST 3, which logs several values with one logger only when
 the same function computes them: `[expZ, expY]` works, `[expZ, logY]` does not. See
 [the findings](../../../reports/findings.md). The sum of a sampled integer vector is in
-[`prior/derived-integer-sum`](../derived-integer-sum), because BEAST X does not support it.
+[`prior/derived-integer-sum`](../derived-integer-sum).
 
 BEAST 3 names each logged column after the function that computes it (`exp`, `log`, `sqrt`,
 `sum`), while BEAST X uses the variable name (`expZ`, ...). The manifest maps them with
