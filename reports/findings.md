@@ -196,7 +196,7 @@ standard error) and abcdHeight 1.3471 (expected 1.3506). For a root age with a L
 shared by a Yule and a birth-death tree, a short run from XML and one in memory agree within
 sampling error (root mean 1.054 and 1.037, expected 1.046).
 
-## BEAST 3: a value drawn from Exponential cannot be passed to a PositiveReal argument
+## BEAST 3: a value drawn from Exponential could not be passed to a PositiveReal argument
 
 Found while writing `fixed-tree/gamma` on 2026-12-05 (PhyloSpec `main` @ `79c9411c`).
 
@@ -222,9 +222,11 @@ It is the only BEAST 3 distribution tile whose domain differs from the core type
 does not need it: its `Exponential` takes a `RealScalar<NonNegativeReal>`, and `PositiveReal`
 extends `NonNegativeReal`.
 
-**Workaround.** `fixed-tree/gamma` gives the shape a LogNormal prior.
-
-**Open.** Fix `ExponentialTile` to create a `PositiveReal` state node, as the core type says.
+**Fix.** [PhyloSpec #173](https://github.com/CODEPhylo/phylospec/pull/173): `ExponentialTile` creates a `PositiveReal` state node, as the
+core type says. On 2026-12-10 (PhyloSpec `main` @ `98f70f01`), `phylospec export --engine beast3`
+writes `fixed-tree/gamma` with `shape ~ Exponential(rate=1.0)` and the `logSd` script of the
+table; BEAST X still accepts both. `fixed-tree/gamma` keeps its LogNormal prior, so its results
+are unchanged.
 
 ## BEAST X: an element of a sampled vector cannot be used, nor a rate computed from one
 
@@ -251,13 +253,19 @@ its current value. A slice or product passed to them would be written as its sta
 stay fixed during MCMC, without an error. Today `BeastXParameters.toParameter` prevents this by
 rejecting values computed from sampled ones.
 
+**Partly fixed.** [PhyloSpec #183](https://github.com/CODEPhylo/phylospec/pull/183), 2026-12-10: an element of a sampled vector can be
+logged and used in computed values, such as `log(x=x[1])`. It is written as a `maskedParameter`
+that reads the vector, inside an `RPNcalculator`, and `prior/exponential-markov-chain` runs on
+BEAST X with it. An element still cannot be passed to a distribution or a model, so
+`rate=3.0 * w[1]` and `Normal(mean=w[1], sd=1.0)` are still rejected, with the same message.
+
 **Workaround.** `fixed-tree/partitions` samples two rates relative to a third fixed at 1.
 
-**Open.** How BEAST X XML export should write values derived from sampled parameters (slices,
+**Still open.** How BEAST X XML export should write values derived from sampled parameters (slices,
 products) in general, so that indexing and computed rates can be supported without the silent
 freezing above. To discuss before fixing; then add a simplex version of `fixed-tree/partitions`.
 
-## BEAST X: a run with more than one tree likelihood does not exit
+## BEAST X: a run with more than one tree likelihood did not exit
 
 Found while writing `fixed-tree/partitions` on 2026-12-05 (PhyloSpec `main` @ `79c9411c`).
 
@@ -271,10 +279,12 @@ command line ends with `System.exit`, but `BeastXRunTool.main` in PhyloSpec retu
 success, so the JVM waits for the idle pool threads forever (seen with `jstack`: three
 `pool-1-thread` workers waiting for tasks, `DestroyJavaVM` waiting).
 
-**Workaround.** Add `-Dthread.count=0` to `JAVA_TOOL_OPTIONS`. BEAST X then computes the
-likelihoods in one thread, creates no pool, and the run exits. The likelihood is unchanged.
-
-**Open.** Exit explicitly at the end of a successful `BeastXRunTool` run, as BEAST X does.
+**Fix.** [PhyloSpec #178](https://github.com/CODEPhylo/phylospec/pull/178): the CLI and `BeastXRunTool` exit explicitly when a run
+ends, as BEAST X does. On 2026-12-10 (PhyloSpec `main` @ `98f70f01`), a 20,000-step run of
+`fixed-tree/partitions` on BEAST X without `-Dthread.count=0`, with BEAST X computing the
+likelihoods on its thread pool, exited when it finished. The earlier workaround, adding
+`-Dthread.count=0` to `JAVA_TOOL_OPTIONS` so that BEAST X uses one thread and creates no pool, is
+no longer needed.
 
 ## Core: BirthDeath takes the turnover as a PositiveReal
 

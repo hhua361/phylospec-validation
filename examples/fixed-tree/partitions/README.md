@@ -48,15 +48,15 @@ is the three LogNormal densities in both engines (within 1e-15).
 
 The `rate` argument suggests rates of `(N / n_i) * w_i` for a simplex `w`, here `3.0 * w[i]`,
 which keeps the mean rate at 1. PhyloSpec's BEAST X integration cannot run that yet: it cannot
-take an element of a sampled vector (`w[1]`), nor a rate computed from sampled values (see
-reports/findings.md). So the first two rates are sampled on their own, relative to the third,
+pass an element of a sampled vector (`w[1]`) to a model, nor a rate computed from sampled values
+(see reports/findings.md). So the first two rates are sampled on their own, relative to the third,
 whose rate is fixed at 1; the fixed `rate=1.0` also checks a constant rate argument.
 
 ## Running on BEAST X
 
-PhyloSpec's BEAST X run does not exit when the model has more than one tree likelihood (see
-reports/findings.md). Run it with `-Dthread.count=0` in `JAVA_TOOL_OPTIONS`, which makes
-BEAST X compute the partitions in one thread; the results are the same.
+Before PhyloSpec #178, PhyloSpec's BEAST X run did not exit when the model had more than one tree
+likelihood, and this example was run with `-Dthread.count=0` in `JAVA_TOOL_OPTIONS` (see
+reports/findings.md). Since #178 no extra option is needed.
 
 ## Mixing
 
