@@ -8,9 +8,9 @@ Real logX1 = log(x=x[1])
 Real logX2 = log(x=x[2])
 Real logX3 = log(x=x[3])
 
-// BEAST X has no ExponentialMarkovChain, so only BEAST 3 runs this script. The chain and its
-// logs are written by separate loggers, as BEAST 3 never logs computed values together with
-// sampled variables. 10,000,000 steps logged every 1,000 give 10,001 samples per value.
+// Both engines run this script. The chain and its logs are written by separate loggers, as
+// BEAST 3 never logs computed values together with sampled variables. 10,000,000 steps logged
+// every 1,000 give 10,001 samples per value.
 mcmc {
     Integer chainLength = 10000000
     Integer defaultLogEvery = 1000

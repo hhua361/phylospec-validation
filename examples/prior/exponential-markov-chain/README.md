@@ -34,7 +34,8 @@ information without the tail.
 BEAST 3 never logs computed values together with sampled variables, so the script writes two
 files, `chain.log` and `log-chain.log`, which the manifest names with `log =`. BEAST 3 names the
 three log values after their function, `log`, `log_2` and `log_3`, so the manifest maps them with
-`column.beast3`. Indexing is 1-based: `x[1]` is the first value.
+`column.beast3`. BEAST X logs them as `logX1`, `logX2` and `logX3`. Indexing is 1-based: `x[1]`
+is the first value.
 
 ## Checks made while writing this example
 
@@ -45,9 +46,9 @@ three log values after their function, `log`, `log_2` and `log_3`, so the manife
 - The 1,000,000-step trial has ESS ≈ 900 out of 901 for every value, so 10,000,000 steps give
   about 9,000.
 
-**BEAST 3 only.** BEAST X has no `ExponentialMarkovChain` tile, so
-`phylospec check --engine beastx` rejects this script with "Unsupported operation"; add `beastx`
-to `engines` when it has one.
+BEAST X has had an `ExponentialMarkovChain` tile since PhyloSpec #182, and has indexed a sampled
+vector, as in `log(x=x[1])`, since #183. Before #183, `phylospec check --engine beastx` could not
+tile `x[1]`, so the example ran on BEAST 3 only.
 
 ## What a failure would point to
 
