@@ -450,5 +450,36 @@ values for `numTrials`, as BEAST 3 does, and `check` rejects a sampled one with 
 not support a random variable for 'numTrials'". `prior/discrete` and `prior/hierarchical` use a
 fixed `numTrials`, so their results are unchanged.
 
-**Still open.** A fixed `numTrials = 0` still stops BEAST X with the same `uniformIntegerOperator`
-error, because the count's bounds collapse to [0, 0]; BEAST 3 runs it.
+**Zero trials.** A fixed `numTrials = 0` stopped BEAST X with the same `uniformIntegerOperator`
+error, because the count's bounds collapse to [0, 0]; BEAST 3 runs it. Fixed in
+[PhyloSpec #186](https://github.com/CODEPhylo/phylospec/pull/186) (`main` @ `a7921082`): a count
+with a single allowed value gets no operators, and the run keeps it at 0 on both engines.
+
+## CLI: stopped runs, invalid settings and argument errors
+
+Found while checking the robustness of the CLI on 2026-12-10 (PhyloSpec `main` @ `e88ca0c5`).
+None of these changed the result of a run that completed.
+
+**Symptoms.**
+- A BEAST X run stopped with Ctrl-C or `kill` left `run.json` at `"status": "running"`; BEAST 3
+  records `cancelled`. A harness reading the record could not tell a stopped run from a live one.
+- `phylospec export` wrote XML without `randomSeed` on both engines and said nothing, so running
+  the XML with `beast` did not reproduce a seeded script.
+- A run refused because its `--out` directory was not empty still printed the earlier run's
+  `run.json` as its record.
+- `randomSeed = 0` passed and then failed inside BEAST; a negative `chainLength` failed on BEAST 3
+  with a `NullPointerException`.
+- A repeated `--out`, `--xml` or `--run-name` silently kept the last value, and a mistyped or
+  misplaced subcommand gave an unrelated error.
+
+**Fix.** [PhyloSpec #186](https://github.com/CODEPhylo/phylospec/pull/186) (`main` @ `a7921082`):
+- A stopped BEAST X run is recorded as `cancelled`, and a finished run keeps its status.
+- Fatal JVM errors such as `OutOfMemoryError` now end the BEAST X worker instead of leaving it
+  running.
+- Export prints `beast -seed <n>` when the script sets a seed.
+- A refused run no longer shows an earlier record.
+- `export` and `run` reject a seed of 0 and a negative chain length before MCMC starts.
+- The argument errors above now give clear usage messages.
+
+**Still open.** The BEAST X output check accepts any non-empty log, so a log cut short, for
+example by a full disk, would still count as complete.
