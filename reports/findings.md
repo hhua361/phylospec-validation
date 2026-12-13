@@ -405,3 +405,50 @@ the CLI built from it, both engines check the 20-element literal in about 12 sec
 the core type resolution (`TypeUtils.getLowestCoverTypeSet`) that both share. That part still grows
 quickly with the number of distinct values (0.5, 1.0, 2.8 and 11.7 seconds for 14, 16, 18 and 20
 distinct values) and is left open; with all elements equal it takes under a second. `fixed-tree/wag-frequencies` and `fixed-tree/jtt-frequencies` run with it.
+
+## BEAST X: a script without MCMC settings ran one state and logged every state
+
+Found while checking the CLI on 2026-12-10 (PhyloSpec `main` @ `98f70f01`).
+
+**Symptom.** Without `chainLength`, BEAST X ran a single state and recorded the run as
+succeeded; BEAST 3 runs 1,000,000 states. Without `defaultLogEvery`, BEAST X's default screen,
+trace and tree loggers wrote every state; BEAST 3 writes every 1000. A 20,000-state run of the
+same script wrote 20,001 trace rows and a 1.5 MB console log on BEAST X, against 21 rows and
+7.6 KB on BEAST 3.
+
+**Cause.** `BeastXState` in PhyloSpec's BEAST X integration started `chainLength` and
+`defaultLogEvery` at 1; BEAST 3's `BEASTState` starts them at 1,000,000 and 1000.
+
+**Fix.** [PhyloSpec #184](https://github.com/CODEPhylo/phylospec/pull/184) (`main` @ `e88ca0c5`): BEAST X uses BEAST 3's defaults. With
+the CLI built from it, a script without either setting runs 1,000,000 states and writes 1001
+samples on both engines. Every example in this suite sets both values, so no result changes.
+
+## BEAST X: a sampled number of Binomial trials stayed at its starting value
+
+Found while checking the coverage of the core library on 2026-12-11 (PhyloSpec `main` @ `e88ca0c5`).
+
+**Symptom.** With
+
+```
+NonNegativeInteger n ~ Binomial(numTrials=20, p=0.5)
+NonNegativeInteger y ~ Binomial(numTrials=n, p=0.9)
+```
+
+`phylospec run --engine beastx` finished and recorded the run as succeeded, but the analysis XML
+fixed the trials of `y` at 10, the starting value of `n`. Over 500,000 states `n` ranged from 2
+to 18, while `y` had the variance of Binomial(10, 0.9), 0.89, instead of 4.95, and was larger than
+`n` in 27.6% of the samples. When `n` started at 0, as with `n ~ Poisson(rate=10.0)`, the run
+stopped instead with an unrelated `uniformIntegerOperator` error. BEAST 3 rejects both scripts
+in `check`.
+
+**Cause.** `BinomialTile` in PhyloSpec's BEAST X integration read `numTrials` once while
+building the model and accepted a sampled value. BEAST X's `binomialLikelihood` holds a fixed
+number of trials, so the value cannot follow the chain.
+
+**Fix.** [PhyloSpec #185](https://github.com/CODEPhylo/phylospec/pull/185) (`main` @ `1018e351`): BEAST X accepts only fixed or computed
+values for `numTrials`, as BEAST 3 does, and `check` rejects a sampled one with "Your engine does
+not support a random variable for 'numTrials'". `prior/discrete` and `prior/hierarchical` use a
+fixed `numTrials`, so their results are unchanged.
+
+**Still open.** A fixed `numTrials = 0` still stops BEAST X with the same `uniformIntegerOperator`
+error, because the count's bounds collapse to [0, 0]; BEAST 3 runs it.
